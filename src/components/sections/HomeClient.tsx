@@ -1,0 +1,45 @@
+"use client";
+
+import { useState } from "react";
+import { HomeAboutStory } from "@/components/sections/HomeAboutStory";
+import { ProductsSection } from "@/components/sections/ProductsSection";
+import { ServicesSection } from "@/components/sections/ServicesSection";
+import { ApplicationsSection } from "@/components/sections/ApplicationsSection";
+import { WhyChooseUsSection } from "@/components/sections/WhyChooseUsSection";
+import { InsightsSection } from "@/components/sections/InsightsSection";
+import {
+  ContactSection,
+  PRODUCT_ENQUIRY_OPTIONS,
+} from "@/components/sections/ContactSection";
+import type { CompanySettingsRecord, SupabaseProduct } from "@/types";
+
+interface HomeClientProps {
+  products?: readonly SupabaseProduct[];
+  company?: CompanySettingsRecord;
+}
+
+export function HomeClient({ products, company }: HomeClientProps) {
+  const [selectedProduct, setSelectedProduct] = useState<string>(
+    PRODUCT_ENQUIRY_OPTIONS[0]
+  );
+
+  return (
+    <div className="relative bg-graphite-950">
+      <HomeAboutStory />
+      <ProductsSection
+        products={products}
+        onEnquireProduct={setSelectedProduct}
+      />
+      <ServicesSection />
+      <ApplicationsSection />
+      <WhyChooseUsSection />
+      <InsightsSection />
+      <ContactSection
+        productSelection={selectedProduct}
+        onProductSelectionChange={setSelectedProduct}
+        products={products}
+        company={company}
+      />
+    </div>
+  );
+}
