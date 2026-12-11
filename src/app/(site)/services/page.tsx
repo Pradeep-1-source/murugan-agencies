@@ -18,10 +18,6 @@ const SERVICE_PRODUCT_LINKS: Record<string, { label: string; href: string }> = {
     label: "View Steel Rods",
     href: "/products/steel-rods",
   },
-  "chain-link-fencing": {
-    label: "View Chain Links",
-    href: "/products/chain-links",
-  },
 };
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -32,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const origin = getSiteOrigin(seo);
   const canonical = `${origin}/services`;
   const title = "Steel Nails & Steel Rods Supply Services Madurai";
-  const description = `Bulk MS wire nails supply, steel rod supply, and chain link fencing fulfillment by ${company.name} in Madurai, Tamil Nadu.`;
+  const description = `Bulk MS wire nails supply and steel rod supply fulfillment by ${company.name} in Madurai, Tamil Nadu.`;
   const ogImg = resolveAbsoluteUrl("/images/products/wire-nail-supply.webp", origin);
 
   return {
@@ -42,7 +38,6 @@ export async function generateMetadata(): Promise<Metadata> {
       "Steel Nails Supplier",
       "Steel Rods Supplier",
       "MS Wire Nails",
-      "Chain Link Fencing",
       "Murugan Agencies Madurai",
     ],
     alternates: { canonical },

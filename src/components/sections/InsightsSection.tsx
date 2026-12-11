@@ -34,7 +34,7 @@ export function InsightsSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
           {MIGRATED_BLOG_POSTS.map((post) => (
             <article
               key={post.slug}

@@ -58,7 +58,7 @@ export function HeroSection() {
 
               <p className="max-w-lg text-sm leading-relaxed text-silver-400">
                 {COMPANY_INFO.name} supplies industrial-grade MS wire nails,
-                steel rods, chain links, MS wire, and J-bolts for builders,
+                steel rods, MS wire, and J-bolts for builders,
                 contractors, and wholesale hardware dealers.
               </p>
             </div>

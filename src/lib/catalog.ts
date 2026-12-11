@@ -32,21 +32,6 @@ export const INITIAL_CATEGORIES: readonly CategoryRecord[] = [
     display_order: 2,
   },
   {
-    id: "cat-fencing-security",
-    name: "Fencing & Security",
-    slug: "fencing-security",
-    description:
-      "Durable chain link fencing materials for property boundaries, construction sites, farms, and industrial facilities.",
-    image_url: "/images/categories/chain-links.webp",
-    image_alt: "Galvanized chain link fencing rolls by Murugan Agencies",
-    seo_title: "Chain Link Fencing Materials | Murugan Agencies Madurai",
-    meta_description:
-      "Durable chain link fencing rolls for property boundaries, farms, construction sites, and industrial facilities.",
-    canonical_url: "",
-    is_primary: false,
-    display_order: 3,
-  },
-  {
     id: "cat-industrial-wire",
     name: "Industrial Wire",
     slug: "industrial-wire",
@@ -59,7 +44,7 @@ export const INITIAL_CATEGORIES: readonly CategoryRecord[] = [
       "High-tensile mild steel (MS) wire supplied for fencing, structural reinforcement, and general hardware projects.",
     canonical_url: "",
     is_primary: false,
-    display_order: 4,
+    display_order: 3,
   },
   {
     id: "cat-industrial-fasteners",
@@ -74,7 +59,7 @@ export const INITIAL_CATEGORIES: readonly CategoryRecord[] = [
       "Threaded industrial J-bolts for structural anchoring and heavy-duty mechanical assemblies supplied by Murugan Agencies.",
     canonical_url: "",
     is_primary: false,
-    display_order: 5,
+    display_order: 4,
   },
 ];
 
@@ -199,56 +184,6 @@ export const SUPABASE_READY_PRODUCTS: readonly SupabaseProduct[] = [
     source_url: "https://muruganagancies.wixsite.com/murugan-agencies",
   },
   {
-    id: "prod-chain-links",
-    name: "Chain Links",
-    slug: "chain-links",
-    description:
-      "Durable security and fencing components for property boundaries, construction sites, farms, industrial facilities, and security applications. Customers can request mesh dimensions, wire specifications, roll quantities, and bulk delivery pricing.",
-    category_id: "cat-fencing-security",
-    category: "Fencing & Security",
-    image_url: "/images/products/chain-links.webp",
-    image_alt: "Galvanized chain link fencing mesh rolls supplied by Murugan Agencies",
-    gallery: [
-      "/images/products/chain-links.webp",
-      "/images/products/chain-link-fencing.webp",
-    ],
-    gallery_items: [
-      {
-        url: "/images/products/chain-links.webp",
-        alt: "Galvanized chain link mesh roll closeup",
-      },
-      {
-        url: "/images/products/chain-link-fencing.webp",
-        alt: "Rows of chain link fencing rolls in stock",
-      },
-    ],
-    sizes: [],
-    specifications: [],
-    price: null,
-    is_featured: false,
-    display_order: 3,
-    status: "published",
-    seo_title: "Chain Links & Fencing Mesh Rolls | Murugan Agencies",
-    meta_description:
-      "Durable chain link fencing materials for property boundaries, construction sites, farms, and industrial facilities from Murugan Agencies.",
-    seo_slug: "chain-links",
-    focus_keyword: "Chain Links",
-    secondary_keywords: [
-      "Chain Link Fencing",
-      "Boundary Fencing Mesh",
-      "Industrial Fencing Supply",
-    ],
-    canonical_url: "",
-    og_title: "Chain Links | Murugan Agencies",
-    og_description:
-      "Durable chain link fencing rolls for industrial, agricultural, and construction boundaries.",
-    social_image: "/images/products/chain-links.webp",
-    social_image_alt: "Chain link fencing rolls by Murugan Agencies",
-    robots_index: true,
-    created_at: "2026-11-22T00:00:00.000Z",
-    source_url: "https://muruganagancies.wixsite.com/murugan-agencies",
-  },
-  {
     id: "prod-ms-wire",
     name: "MS Wire",
     slug: "ms-wire",
@@ -269,7 +204,7 @@ export const SUPABASE_READY_PRODUCTS: readonly SupabaseProduct[] = [
     specifications: [],
     price: null,
     is_featured: false,
-    display_order: 4,
+    display_order: 3,
     status: "published",
     seo_title: "MS Wire (Mild Steel Wire) Supplier | Murugan Agencies",
     meta_description:
@@ -309,7 +244,7 @@ export const SUPABASE_READY_PRODUCTS: readonly SupabaseProduct[] = [
     specifications: [],
     price: null,
     is_featured: false,
-    display_order: 5,
+    display_order: 4,
     status: "published",
     seo_title: "Industrial J-Bolts & Anchoring Fasteners | Murugan Agencies",
     meta_description:

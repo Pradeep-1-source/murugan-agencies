@@ -221,3 +221,30 @@ export function clearAdminSessionCookies(response: NextResponse) {
   response.cookies.delete(ADMIN_ACCESS_COOKIE);
   response.cookies.delete(ADMIN_REFRESH_COOKIE);
 }
+
+/**
+ * Verifies live Supabase Auth & PostgreSQL connectivity server-side before removing the disconnected warning.
+ */
+export async function verifySupabaseConnection(): Promise<boolean> {
+  const { url, anonKey, isConfigured } = getSupabaseEnv();
+  if (!isConfigured) return false;
+
+  try {
+    const health = await fetch(`${url.replace(/\/+$/, "")}/auth/v1/health`, {
+      headers: { apikey: anonKey },
+      cache: "no-store",
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!health.ok) return false;
+
+    const publicClient = createSupabasePublicClient();
+    if (!publicClient) return false;
+    const { error } = await publicClient
+      .from("company_settings")
+      .select("id", { head: true, count: "exact" });
+
+    return !error;
+  } catch {
+    return false;
+  }
+}

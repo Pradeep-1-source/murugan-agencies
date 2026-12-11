@@ -25,8 +25,8 @@ export function ServicesSection() {
           </div>
           <div className="space-y-3 lg:col-span-4">
             <p className="text-sm leading-relaxed text-silver-400">
-              Bulk quotation and wholesale fulfillment across MS wire nails,
-              steel rods, and chain link fencing.
+              Bulk quotation and wholesale fulfillment across MS wire nails and
+              steel rods.
             </p>
             <Link
               href="/services"
@@ -38,7 +38,7 @@ export function ServicesSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
           {MANUFACTURING_SERVICES.map((service) => (
             <article
               key={service.id}

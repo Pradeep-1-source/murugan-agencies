@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const origin = getSiteOrigin(seo);
   const canonical = `${origin}/insights`;
   const title = "Steel & Wire Insights | Industry Material Guides";
-  const description = `Material guides on chain link fencing, structural steel rods, and mild steel (MS) wire from ${company.name} in Madurai.`;
+  const description = `Material guides on structural steel rods and mild steel (MS) wire from ${company.name} in Madurai.`;
   const ogImg = resolveAbsoluteUrl(MIGRATED_BLOG_POSTS[0].coverImage, origin);
 
   return {
@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
     keywords: [
       "Steel Rods Supplier",
       "MS Wire",
-      "Chain Links",
+      "Steel Nails Manufacturers",
       "Murugan Agencies Madurai",
     ],
     alternates: { canonical },
@@ -69,7 +69,7 @@ export default async function InsightsPage() {
           </h1>
         </div>
 
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
           {MIGRATED_BLOG_POSTS.map((post, idx) => (
             <article
               key={post.slug}

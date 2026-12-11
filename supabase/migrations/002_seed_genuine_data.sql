@@ -37,17 +37,6 @@ insert into public.categories (
   2
 ),
 (
-  'Fencing & Security',
-  'fencing-security',
-  'Durable chain link fencing materials for property boundaries, construction sites, farms, and industrial facilities.',
-  '/images/categories/chain-links.webp',
-  'Galvanized chain link fencing rolls by Murugan Agencies',
-  'Chain Link Fencing Materials | Murugan Agencies Madurai',
-  'Durable chain link fencing rolls for property boundaries, farms, construction sites, and industrial facilities.',
-  false,
-  3
-),
-(
   'Industrial Wire',
   'industrial-wire',
   'High-tensile mild steel (MS) wire for fencing and structural reinforcement requirements.',
@@ -56,7 +45,7 @@ insert into public.categories (
   'MS Wire Supplier | Mild Steel Wire — Murugan Agencies',
   'High-tensile mild steel (MS) wire supplied for fencing, structural reinforcement, and general hardware projects.',
   false,
-  4
+  3
 ),
 (
   'Industrial Fasteners',
@@ -67,7 +56,7 @@ insert into public.categories (
   'Industrial J-Bolts | Heavy-Duty Fasteners — Murugan Agencies',
   'Threaded industrial J-bolts for structural anchoring and heavy-duty mechanical assemblies supplied by Murugan Agencies.',
   false,
-  5
+  4
 )
 on conflict (slug) do nothing;
 
@@ -220,65 +209,6 @@ insert into public.products (
   source_url
 )
 select
-  'Chain Links',
-  'chain-links',
-  'Durable security and fencing components for property boundaries, construction sites, farms, industrial facilities, and security applications. Customers can request mesh dimensions, wire specifications, roll quantities, and bulk delivery pricing.',
-  c.id,
-  'Fencing & Security',
-  '/images/products/chain-links.webp',
-  'Galvanized chain link fencing mesh rolls supplied by Murugan Agencies',
-  '[
-    {"url": "/images/products/chain-links.webp", "alt": "Galvanized chain link mesh roll closeup"},
-    {"url": "/images/products/chain-link-fencing.webp", "alt": "Rows of chain link fencing rolls in stock"}
-  ]'::jsonb,
-  '{}',
-  '[]'::jsonb,
-  null,
-  false,
-  3,
-  'published',
-  'Chain Links & Fencing Mesh Rolls | Murugan Agencies',
-  'Durable chain link fencing materials for property boundaries, construction sites, farms, and industrial facilities from Murugan Agencies.',
-  'chain-links',
-  'Chain Links',
-  array['Chain Link Fencing', 'Boundary Fencing Mesh', 'Industrial Fencing Supply'],
-  'Chain Links | Murugan Agencies',
-  'Durable chain link fencing rolls for industrial, agricultural, and construction boundaries.',
-  '/images/products/chain-links.webp',
-  'Chain link fencing rolls by Murugan Agencies',
-  true,
-  'https://muruganagancies.wixsite.com/murugan-agencies'
-from public.categories c where c.slug = 'fencing-security'
-on conflict (slug) do nothing;
-
-insert into public.products (
-  name,
-  slug,
-  description,
-  category_id,
-  category,
-  image_url,
-  image_alt,
-  gallery,
-  sizes,
-  specifications,
-  price,
-  is_featured,
-  display_order,
-  status,
-  seo_title,
-  meta_description,
-  seo_slug,
-  focus_keyword,
-  secondary_keywords,
-  og_title,
-  og_description,
-  social_image,
-  social_image_alt,
-  robots_index,
-  source_url
-)
-select
   'MS Wire',
   'ms-wire',
   'High-tensile wire for fencing and structural reinforcement across construction, manufacturing, and general hardware requirements.',
@@ -293,7 +223,7 @@ select
   '[]'::jsonb,
   null,
   false,
-  4,
+  3,
   'published',
   'MS Wire (Mild Steel Wire) Supplier | Murugan Agencies',
   'High-tensile mild steel (MS) wire for fencing, structural reinforcement, construction, and general hardware applications.',
@@ -351,7 +281,7 @@ select
   '[]'::jsonb,
   null,
   false,
-  5,
+  4,
   'published',
   'Industrial J-Bolts & Anchoring Fasteners | Murugan Agencies',
   'Industrial J-bolts for structural anchoring and heavy-duty mechanical assemblies supplied by Murugan Agencies.',
@@ -384,7 +314,7 @@ insert into public.company_settings (
 ) values (
   1,
   'Murugan Agencies',
-  'Leading the way in high-grade steel manufacturing. We provide builders and hardware shops with precision-engineered rods, nails, and chain links designed for maximum durability and industrial reliability.',
+  'Leading the way in high-grade steel manufacturing. We provide builders and hardware shops with precision-engineered rods, nails, wire, and fasteners designed for maximum durability and industrial reliability.',
   'Industrial-grade steel rods, MS wire nails, and hardware components for builders and wholesale dealers.',
   'From Steel to Strength.',
   '33DQVPM8777A1Z9',
@@ -419,13 +349,13 @@ insert into public.seo_settings (
 ) values (
   1,
   'Murugan Agencies | Industrial Steel Nails & Hardware Supply',
-  'Industrial-grade MS wire nails (steel nails), steel rods, chain links, MS wire, and J-bolts supplied in Madurai, Tamil Nadu for builders and hardware dealers.',
-  array['Steel Nails Manufacturer', 'MS Wire Nails', 'Industrial Steel Nails', 'Wire Nails Supplier', 'Steel Nails Wholesale', 'Steel Rods', 'Chain Links', 'MS Wire', 'J-Bolts', 'Murugan Agencies'],
+  'Industrial-grade MS wire nails (steel nails), steel rods, MS wire, and J-bolts supplied in Madurai, Tamil Nadu for builders and hardware dealers.',
+  array['Steel Nails Manufacturer', 'MS Wire Nails', 'Industrial Steel Nails', 'Wire Nails Supplier', 'Steel Nails Wholesale', 'Steel Rods', 'MS Wire', 'J-Bolts', 'Murugan Agencies'],
   '',
   '/images/products/ms-wire-nails.webp',
   'Murugan Agencies MS Wire Nails and industrial steel products',
   'Murugan Agencies | Engineered Steel Nails & Industrial Supply',
-  'Precision-engineered MS wire nails, steel rods, chain links, MS wire, and J-bolts for builders and wholesale hardware dealers.',
+  'Precision-engineered MS wire nails, steel rods, MS wire, and J-bolts for builders and wholesale hardware dealers.',
   '/images/products/ms-wire-nails.webp',
   'Murugan Agencies MS Wire Nails primary showcase',
   true,

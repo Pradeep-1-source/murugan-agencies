@@ -283,6 +283,15 @@ create policy "seo_settings_admin_all"
   using (public.is_admin())
   with check (public.is_admin());
 
+-- Explicit role table privileges (all anon/authenticated access remains gated by RLS policies above)
+grant usage on schema public to anon, authenticated, service_role;
+grant select on public.categories, public.products, public.company_settings, public.seo_settings to anon, authenticated;
+grant insert on public.enquiries to anon, authenticated;
+grant select on public.admin_users to authenticated;
+grant all on public.categories, public.products, public.enquiries, public.company_settings, public.seo_settings to authenticated;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+
 -- =============================================================================
 -- SUPABASE STORAGE BUCKET & POLICIES (Product & SEO Images)
 -- =============================================================================

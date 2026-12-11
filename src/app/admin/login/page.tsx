@@ -3,7 +3,10 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { AdminLoginForm } from "@/components/admin/AdminLoginForm";
-import { getAuthenticatedAdmin, getSupabaseEnv } from "@/lib/supabase/server";
+import {
+  getAuthenticatedAdmin,
+  verifySupabaseConnection,
+} from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
   title: "Admin Sign In",
@@ -15,14 +18,16 @@ export const metadata: Metadata = {
 
 async function LoginGate() {
   await connection();
-  const { isConfigured } = getSupabaseEnv();
-  const session = await getAuthenticatedAdmin();
+  const [session, isConnected] = await Promise.all([
+    getAuthenticatedAdmin(),
+    verifySupabaseConnection(),
+  ]);
 
   if (session) {
     redirect("/admin");
   }
 
-  return <AdminLoginForm supabaseConfigured={isConfigured} />;
+  return <AdminLoginForm supabaseConfigured={isConnected} />;
 }
 
 export default function AdminLoginPage() {

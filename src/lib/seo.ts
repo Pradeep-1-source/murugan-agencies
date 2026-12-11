@@ -25,7 +25,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettingsRecord = {
   site_title:
     "Murugan Agencies Madurai | Steel Nails Manufacturers & MS Wire Nails Supplier",
   meta_description:
-    "Murugan Agencies Madurai — Steel nails manufacturers and MS wire nails supplier alongside steel rods, chain links, MS wire, and J-bolts for builders and dealers.",
+    "Murugan Agencies Madurai — Steel nails manufacturers and MS wire nails supplier alongside steel rods, MS wire, and J-bolts for builders and dealers.",
   keywords: [
     "Steel Nails Manufacturers",
     "MS Wire Nails",
@@ -36,7 +36,6 @@ export const DEFAULT_SEO_SETTINGS: SeoSettingsRecord = {
     "Wire Nails Supplier",
     "Steel Nails Wholesale",
     "Steel Rods",
-    "Chain Links",
     "MS Wire",
     "J-Bolts",
     "Murugan Agencies",
@@ -48,7 +47,7 @@ export const DEFAULT_SEO_SETTINGS: SeoSettingsRecord = {
   og_title:
     "Murugan Agencies Madurai | Steel Nails Manufacturers & MS Wire Nails",
   og_description:
-    "Trusted MS wire nails, steel rods supplier, chain links, MS wire, and J-bolts from Murugan Agencies in Melur, Madurai for builders and hardware dealers.",
+    "Trusted MS wire nails, steel rods supplier, MS wire, and J-bolts from Murugan Agencies in Melur, Madurai for builders and hardware dealers.",
   twitter_card_image: "/images/products/ms-wire-nails.webp",
   twitter_card_image_alt: "Murugan Agencies MS Wire Nails primary showcase",
   robots_index: true,

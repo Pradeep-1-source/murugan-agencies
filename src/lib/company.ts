@@ -14,7 +14,7 @@ import type {
 export const COMPANY_INFO: CompanyInfo = {
   name: "Murugan Agencies",
   heroSubheadline:
-    "Leading the way in high-grade steel manufacturing. We provide builders and hardware shops with precision-engineered rods, nails, and chain links designed for maximum durability and industrial reliability.",
+    "Leading the way in high-grade steel manufacturing. We provide builders and hardware shops with precision-engineered rods, nails, wire, and fasteners designed for maximum durability and industrial reliability.",
   tagline:
     "Industrial-grade steel rods, MS wire nails, and hardware components for builders and wholesale dealers.",
   footerTagline: "From Steel to Strength.",
@@ -73,6 +73,23 @@ export const STEEL_NAIL_GALLERY = [
   },
 ] as const;
 
+export const STEEL_NAIL_PACKAGING = {
+  title: "MURUGAN AGENCY WIRE NAILS PACK.",
+  eyebrow: "Official Product Packaging • Wire Nails",
+  description:
+    "MS Wire Nails from Murugan Agencies are dispatched in dedicated woven wholesale sacks bearing the Murugan Agency Wire Nails branding — built for hardware stores, timber yards, and bulk construction site deliveries.",
+  imageSrc: "/images/company/murugan-packaging-bag.jpg",
+  imageAlt:
+    "Murugan Agency Wire Nails wholesale woven packaging sack stacked on warehouse pallets",
+  width: 767,
+  height: 1024,
+  highlights: [
+    "Official Murugan Agency Wire Nails sack packaging",
+    "Stacked & pallet-ready for wholesale dispatch",
+    "Direct bulk enquiry support across Madurai & Tamil Nadu",
+  ],
+} as const;
+
 export const PRIMARY_PRODUCT: ProductCategorySummary = {
   id: "ms-wire-nails",
   code: "01",
@@ -95,17 +112,8 @@ export const SECONDARY_PRODUCTS: readonly ProductCategorySummary[] = [
     imageAlt: "Bundled Steel Rods supplied by Murugan Agencies",
   },
   {
-    id: "chain-links",
-    code: "03",
-    name: "Chain Links",
-    verifiedSummary:
-      "Durable security and fencing components for industrial sites.",
-    imageSrc: "/images/products/chain-links.webp",
-    imageAlt: "Galvanized Chain Link fencing rolls",
-  },
-  {
     id: "ms-wire",
-    code: "04",
+    code: "03",
     name: "MS Wire",
     verifiedSummary:
       "High-tensile wire for fencing and structural reinforcement.",
@@ -114,7 +122,7 @@ export const SECONDARY_PRODUCTS: readonly ProductCategorySummary[] = [
   },
   {
     id: "j-bolts",
-    code: "05",
+    code: "04",
     name: "J-Bolts",
     verifiedSummary:
       "Industrial fasteners for heavy-duty mechanical assemblies.",
@@ -146,17 +154,6 @@ export const MANUFACTURING_SERVICES: readonly ServiceItem[] = [
       "Murugan Agencies supplies quality steel rods for construction, fabrication, and infrastructure projects. Customers can request product specifications, available sizes, quantities, and bulk pricing through a quote inquiry. Reliable sourcing and wholesale fulfillment support builders, hardware shops, and dealers.",
     imageUrl: "/images/products/steel-rod-supply.webp",
     imageAlt: "Steel Rod Supply stacked bundles for construction",
-    sourceUrl:
-      "https://muruganagancies.wixsite.com/murugan-agencies/inquiry-services-page",
-  },
-  {
-    id: "chain-link-fencing",
-    code: "03",
-    name: "Chain Link Fencing",
-    description:
-      "Murugan Agencies provides durable chain link fencing materials for property boundaries, construction sites, farms, industrial facilities, and security applications. Customers can request mesh dimensions, wire specifications, roll quantities, and bulk delivery pricing. Product recommendations and quotation support help buyers select suitable fencing materials for their project.",
-    imageUrl: "/images/products/chain-link-fencing.webp",
-    imageAlt: "Chain Link Fencing rolls and boundary mesh",
     sourceUrl:
       "https://muruganagancies.wixsite.com/murugan-agencies/inquiry-services-page",
   },
@@ -195,9 +192,9 @@ export const APPLICATIONS_LIST: readonly ApplicationItem[] = [
   },
   {
     code: "06",
-    title: "Industrial & Fencing Sites",
+    title: "Industrial & Construction Sites",
     summary:
-      "Chain link fencing, MS wire, and J-bolts for industrial facilities, farms, and mechanical assemblies.",
+      "MS wire and J-bolts for industrial facilities, structural reinforcement, and mechanical assemblies.",
   },
 ];
 
@@ -212,7 +209,7 @@ export const WHY_MURUGAN_STRENGTHS: readonly StrengthItem[] = [
     code: "02",
     title: "Supporting hardware product range",
     description:
-      "Complementary supply of steel rods, chain links, MS wire, and J-bolts alongside our flagship steel nails.",
+      "Complementary supply of steel rods, MS wire, and J-bolts alongside our flagship steel nails.",
   },
   {
     code: "03",

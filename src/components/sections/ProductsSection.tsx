@@ -8,7 +8,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { EditorialTextReveal } from "@/components/animations/EditorialTextReveal";
-import { STEEL_NAIL_GALLERY } from "@/lib/company";
+import { STEEL_NAIL_GALLERY, STEEL_NAIL_PACKAGING } from "@/lib/company";
 import { SUPABASE_READY_PRODUCTS } from "@/lib/catalog";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
@@ -74,7 +74,7 @@ export function ProductsSection({
           <div className="space-y-3 lg:col-span-4">
             <p className="text-sm leading-relaxed text-silver-400">
               Leading with MS Wire Nails (Steel Nails), alongside Steel Rods,
-              Chain Links, MS Wire, and J-Bolts.
+              MS Wire, and J-Bolts.
             </p>
             <Link
               href="/products"
@@ -87,7 +87,7 @@ export function ProductsSection({
         </div>
 
         {/* Dominant STEEL NAILS Showcase */}
-        <div className="mb-24 grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
+        <div className="mb-20 grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
           <div ref={mediaContainerRef} className="min-w-0 space-y-5 lg:col-span-7">
             <motion.div
               style={prefersReducedMotion ? undefined : { scale: mediaScale }}
@@ -212,6 +212,65 @@ export function ProductsSection({
           </div>
         </div>
 
+        {/* Official Wire Nails Packaging Showcase */}
+        <div className="mb-20 grid grid-cols-1 items-center gap-12 border-t border-steel-border pt-16 lg:grid-cols-12 lg:gap-14">
+          <div className="min-w-0 lg:col-span-6">
+            <div className="mx-auto w-full max-w-md overflow-hidden border border-steel-border bg-[#0b0d10] lg:mx-0">
+              <Image
+                src={STEEL_NAIL_PACKAGING.imageSrc}
+                alt={STEEL_NAIL_PACKAGING.imageAlt}
+                width={STEEL_NAIL_PACKAGING.width}
+                height={STEEL_NAIL_PACKAGING.height}
+                sizes="(min-width: 1024px) 448px, 100vw"
+                className="h-auto w-full object-contain"
+              />
+            </div>
+          </div>
+
+          <div className="min-w-0 space-y-7 lg:col-span-6">
+            <div className="space-y-4">
+              <p className="font-mono text-[11px] tracking-[0.18em] text-accent uppercase">
+                {STEEL_NAIL_PACKAGING.eyebrow}
+              </p>
+              <EditorialTextReveal>
+                <h3 className="font-display text-3xl leading-[1.04] font-bold tracking-tight text-silver-100 uppercase sm:text-4xl">
+                  {STEEL_NAIL_PACKAGING.title}
+                </h3>
+              </EditorialTextReveal>
+              <p className="text-base leading-relaxed text-silver-300">
+                {STEEL_NAIL_PACKAGING.description}
+              </p>
+            </div>
+
+            <ul className="divide-y divide-steel-border border-y border-steel-border text-sm text-silver-200">
+              {STEEL_NAIL_PACKAGING.highlights.map((item) => (
+                <li key={item} className="flex items-center gap-3 py-3.5">
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex flex-wrap items-center gap-4 pt-1">
+              <MagneticButton
+                type="button"
+                variant="primary"
+                size="lg"
+                onClick={() => handleEnquire("Steel Nails (MS Wire Nails)")}
+              >
+                Request Bulk Pack Quote
+              </MagneticButton>
+              <Link
+                href={`/products/${primaryProduct.slug}`}
+                className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.12em] text-silver-200 uppercase transition-colors hover:text-accent"
+              >
+                <span>View Wire Nails Details</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-accent" />
+              </Link>
+            </div>
+          </div>
+        </div>
+
         {/* Secondary Categories with Original Migrated Wix Product Images */}
         <div className="space-y-8 border-t border-steel-border pt-16">
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
@@ -227,7 +286,7 @@ export function ProductsSection({
               href="/products"
               className="font-mono text-[11px] tracking-[0.14em] text-silver-400 uppercase transition-colors hover:text-accent"
             >
-              All 5 Categories →
+              All {secondaryProducts.length + 1} Categories →
             </Link>
           </div>
 

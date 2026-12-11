@@ -28,17 +28,6 @@ export const WIX_IMAGE_MAP: readonly ProductImageMapEntry[] = [
     mappedTo: "Category: Steel Rods",
   },
   {
-    key: "category-chain-links",
-    localPath: "/images/categories/chain-links.webp",
-    folder: "categories",
-    originalWixMediaId: "06c662_e29bbdfba01b48f9b608f66d76b96c1c~mv2.jpeg",
-    originalWixUrl:
-      "https://static.wixstatic.com/media/06c662_e29bbdfba01b48f9b608f66d76b96c1c~mv2.jpeg",
-    width: 1008,
-    height: 1052,
-    mappedTo: "Category: Chain Links",
-  },
-  {
     key: "category-ms-wire",
     localPath: "/images/categories/ms-wire.webp",
     folder: "categories",
@@ -105,28 +94,6 @@ export const WIX_IMAGE_MAP: readonly ProductImageMapEntry[] = [
     mappedTo: "Service & Gallery: Steel Rod Supply",
   },
   {
-    key: "product-chain-links",
-    localPath: "/images/products/chain-links.webp",
-    folder: "products",
-    originalWixMediaId: "06c662_e29bbdfba01b48f9b608f66d76b96c1c~mv2.jpeg",
-    originalWixUrl:
-      "https://static.wixstatic.com/media/06c662_e29bbdfba01b48f9b608f66d76b96c1c~mv2.jpeg",
-    width: 1008,
-    height: 1052,
-    mappedTo: "Product: Chain Links",
-  },
-  {
-    key: "product-chain-link-fencing",
-    localPath: "/images/products/chain-link-fencing.webp",
-    folder: "products",
-    originalWixMediaId: "06c662_73b71f6f4bf74f3687c3f4e9ce99ef4b~mv2.jpg",
-    originalWixUrl:
-      "https://static.wixstatic.com/media/06c662_73b71f6f4bf74f3687c3f4e9ce99ef4b~mv2.jpg",
-    width: 1024,
-    height: 768,
-    mappedTo: "Service & Gallery: Chain Link Fencing",
-  },
-  {
     key: "product-ms-wire",
     localPath: "/images/products/ms-wire.webp",
     folder: "products",
@@ -147,17 +114,6 @@ export const WIX_IMAGE_MAP: readonly ProductImageMapEntry[] = [
     width: 1227,
     height: 1281,
     mappedTo: "Product: J-Bolts",
-  },
-  {
-    key: "blog-chain-links",
-    localPath: "/images/blog/chain-links-building.webp",
-    folder: "blog",
-    originalWixMediaId: "06c662_834878ff36714a4d9b9f1d40aafdfbd9~mv2.png",
-    originalWixUrl:
-      "https://static.wixstatic.com/media/06c662_834878ff36714a4d9b9f1d40aafdfbd9~mv2.png",
-    width: 1344,
-    height: 768,
-    mappedTo: "Blog: The Importance of Reliable Chain Links in Building",
   },
   {
     key: "blog-steel-rods",

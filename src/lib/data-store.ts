@@ -195,7 +195,9 @@ export async function getPublicProducts(): Promise<SupabaseProduct[]> {
       return [...SUPABASE_READY_PRODUCTS];
     }
 
-    return data.map((row) => mapDbProductRow(row as Record<string, unknown>));
+    return data
+      .map((row) => mapDbProductRow(row as Record<string, unknown>))
+      .filter((item) => item.slug !== "chain-links");
   } catch {
     return [...SUPABASE_READY_PRODUCTS];
   }
@@ -221,7 +223,9 @@ export async function getPublicCategories(): Promise<CategoryRecord[]> {
       return [...INITIAL_CATEGORIES];
     }
 
-    return data.map((row) => mapDbCategoryRow(row as Record<string, unknown>));
+    return data
+      .map((row) => mapDbCategoryRow(row as Record<string, unknown>))
+      .filter((item) => item.slug !== "fencing-security");
   } catch {
     return [...INITIAL_CATEGORIES];
   }

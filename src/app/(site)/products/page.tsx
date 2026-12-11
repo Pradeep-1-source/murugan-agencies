@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const origin = getSiteOrigin(seo);
   const canonical = `${origin}/products`;
   const title = `Steel Nails, MS Wire Nails & Steel Rods Catalog`;
-  const description = `Browse MS wire nails, steel rods, chain links, MS wire, and J-bolts from ${company.name} — trusted steel nails supplier and steel rods supplier in Madurai.`;
+  const description = `Browse MS wire nails, steel rods, MS wire, and J-bolts from ${company.name} — trusted steel nails supplier and steel rods supplier in Madurai.`;
   const ogImg = resolveAbsoluteUrl("/images/products/ms-wire-nails.webp", origin);
 
   return {
@@ -41,7 +41,6 @@ export async function generateMetadata(): Promise<Metadata> {
       "Industrial Steel Nails",
       "Wire Nails Supplier",
       "Steel Rods",
-      "Chain Links",
       "MS Wire",
       "J-Bolts",
     ],
@@ -231,11 +230,15 @@ export default async function ProductsPage() {
               Supporting Categories
             </p>
             <h2 className="mt-2 font-display text-2xl font-semibold text-silver-100 sm:text-3xl">
-              Structural Steel, Fencing, Wire &amp; Fasteners
+              Structural Steel, Wire &amp; Fasteners
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
+          <div
+            className={`grid grid-cols-1 gap-10 ${
+              secondary.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
+            }`}
+          >
             {secondary.map((product) => {
               const productHref = `/products/${product.seo_slug || product.slug}`;
               return (
