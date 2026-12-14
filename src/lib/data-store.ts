@@ -187,17 +187,14 @@ export async function getPublicProducts(): Promise<SupabaseProduct[]> {
       .from("products")
       .select("*")
       .eq("status", "published")
-      .order("is_featured", { ascending: false })
       .order("display_order", { ascending: true })
       .order("created_at", { ascending: false });
 
-    if (error || !data || data.length === 0) {
+    if (error || !data) {
       return [...SUPABASE_READY_PRODUCTS];
     }
 
-    return data
-      .map((row) => mapDbProductRow(row as Record<string, unknown>))
-      .filter((item) => item.slug !== "chain-links" && item.slug !== "j-bolts");
+    return data.map((row) => mapDbProductRow(row as Record<string, unknown>));
   } catch {
     return [...SUPABASE_READY_PRODUCTS];
   }
@@ -219,17 +216,11 @@ export async function getPublicCategories(): Promise<CategoryRecord[]> {
       .order("display_order", { ascending: true })
       .order("name", { ascending: true });
 
-    if (error || !data || data.length === 0) {
+    if (error || !data) {
       return [...INITIAL_CATEGORIES];
     }
 
-    return data
-      .map((row) => mapDbCategoryRow(row as Record<string, unknown>))
-      .filter(
-        (item) =>
-          item.slug !== "fencing-security" &&
-          item.slug !== "industrial-fasteners"
-      );
+    return data.map((row) => mapDbCategoryRow(row as Record<string, unknown>));
   } catch {
     return [...INITIAL_CATEGORIES];
   }
@@ -316,7 +307,6 @@ export async function getAdminProductsList(
   const { data, error } = await client
     .from("products")
     .select("*")
-    .order("is_featured", { ascending: false })
     .order("display_order", { ascending: true })
     .order("created_at", { ascending: false });
 

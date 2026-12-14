@@ -8,6 +8,7 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLdScript } from "@/components/seo/JsonLdScript";
 import { Container } from "@/components/ui/Container";
 import { ShinyButton } from "@/components/ui/shiny-button";
+import { ProductDetailGallery } from "@/components/products/ProductDetailGallery";
 import { SUPABASE_READY_PRODUCTS } from "@/lib/catalog";
 import {
   getPublicCategories,
@@ -121,11 +122,12 @@ async function ProductDetailContent({ params }: ProductDetailPageProps) {
     .filter((p) => p.id !== product.id)
     .slice(0, 3);
 
-  const primaryMedia = product.gallery_items[0] ?? {
-    url: product.image_url,
-    alt: product.image_alt || product.name,
-  };
-  const additionalMedia = product.gallery_items.slice(1);
+  const applicationSpecs = product.specifications.filter((spec) =>
+    /application/i.test(spec.label)
+  );
+  const technicalSpecs = product.specifications.filter(
+    (spec) => !/application/i.test(spec.label)
+  );
 
   return (
     <div className="bg-[#F5F5F2] pt-28 pb-24 text-[#202326] sm:pt-36 sm:pb-32">
@@ -165,44 +167,20 @@ async function ProductDetailContent({ params }: ProductDetailPageProps) {
         </Link>
 
         <div className="mt-10 grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-          {/* Original & Managed Imagery via Next.js Image */}
-          <div className="space-y-4 lg:col-span-7">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-md border border-[#24272A] bg-[#17191B]">
-              <Image
-                src={primaryMedia.url}
-                alt={primaryMedia.alt || product.image_alt || product.name}
-                fill
-                priority
-                sizes="(min-width: 1024px) 58vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-
-            {additionalMedia.length > 0 && (
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-                {additionalMedia.map((media, i) => (
-                  <div
-                    key={`${media.url}-${i}`}
-                    className="relative aspect-[4/3] overflow-hidden rounded-sm border border-[#D8DCDE] bg-[#E5E7E8]"
-                  >
-                    <Image
-                      src={media.url}
-                      alt={media.alt || `${product.name} view ${i + 2}`}
-                      fill
-                      sizes="(min-width: 640px) 18vw, 48vw"
-                      className="object-cover"
-                    />
-                  </div>
-                ))}
-              </div>
-            )}
+          {/* Interactive Cover + Full Gallery */}
+          <div className="lg:col-span-7">
+            <ProductDetailGallery
+              productName={product.name}
+              coverUrl={product.image_url}
+              coverAlt={product.image_alt}
+              galleryItems={product.gallery_items}
+            />
           </div>
 
           {/* Product Details */}
           <div className="space-y-6 rounded-lg border border-[#D8DCDE] bg-white p-6 shadow-sm sm:p-8 lg:col-span-5">
             <div className="space-y-2">
               <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#E66A2C] uppercase">
-                {product.is_featured ? "Primary Product • " : ""}
                 {matchedCategory ? (
                   <Link
                     href={`/products/category/${matchedCategory.slug}`}
@@ -252,7 +230,7 @@ async function ProductDetailContent({ params }: ProductDetailPageProps) {
                   {company.name}
                 </dd>
               </div>
-              {product.specifications.map((spec) => (
+              {technicalSpecs.map((spec) => (
                 <div
                   key={spec.label}
                   className="flex items-center justify-between gap-4 py-3.5"
@@ -267,8 +245,29 @@ async function ProductDetailContent({ params }: ProductDetailPageProps) {
               ))}
             </dl>
 
+            {applicationSpecs.length > 0 && (
+              <div className="rounded-md border border-[#D8DCDE] bg-[#F5F5F2] p-4">
+                <p className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#70777D] uppercase">
+                  Applications
+                </p>
+                <div className="mt-2 space-y-1.5 text-sm font-medium text-[#202326]">
+                  {applicationSpecs.map((spec) => (
+                    <p key={spec.label}>
+                      {applicationSpecs.length > 1
+                        ? `${spec.label}: ${spec.value}`
+                        : spec.value}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className="pt-2">
-              <ShinyButton href="/#contact" size="lg" tone="orange">
+              <ShinyButton
+                href={`/?product=${encodeURIComponent(product.name)}#contact`}
+                size="lg"
+                tone="orange"
+              >
                 <span>Request Bulk Quote</span>
                 <ArrowUpRight className="h-4 w-4" />
               </ShinyButton>
@@ -301,7 +300,7 @@ async function ProductDetailContent({ params }: ProductDetailPageProps) {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {relatedProducts.map((item) => (
               <article
                 key={item.id}
@@ -311,16 +310,21 @@ async function ProductDetailContent({ params }: ProductDetailPageProps) {
                   href={`/products/${item.seo_slug || item.slug}`}
                   className="relative block aspect-[16/10] overflow-hidden rounded-sm border border-[#D8DCDE] bg-[#E5E7E8]"
                 >
-                  <Image
-                    src={item.image_url}
-                    alt={item.image_alt || item.name}
-                    fill
-                    sizes="(min-width: 768px) 46vw, 100vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+                  {item.image_url ? (
+                    <Image
+                      src={item.image_url}
+                      alt={item.image_alt || item.name}
+                      fill
+                      sizes="(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center font-mono text-[11px] tracking-[0.12em] text-[#70777D] uppercase">
+                      Image Pending
+                    </div>
+                  )}
                 </Link>
                 <p className="mt-4 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#E66A2C] uppercase">
-                  {item.is_featured ? "Primary Focus • " : ""}
                   {item.category}
                 </p>
                 <h3 className="mt-1 font-display text-xl font-semibold text-[#202326]">

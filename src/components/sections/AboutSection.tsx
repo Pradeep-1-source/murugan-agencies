@@ -144,7 +144,7 @@ export function AboutSection() {
                 <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-[#E66A2C]" />
                 <div>
                   <p className="font-mono text-[10px] tracking-[0.14em] text-[#70777D] uppercase">
-                    Primary Focus
+                    Core Focus
                   </p>
                   <p className="mt-1 text-xs font-semibold text-[#202326]">
                     MS Wire Nails (Steel Nails)

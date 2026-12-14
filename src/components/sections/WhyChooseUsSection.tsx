@@ -42,7 +42,7 @@ export function WhyChooseUsSection() {
                 />
               </div>
               <div className="flex items-center justify-between border-t border-white/10 pt-3 font-mono text-[11px] text-[#AEB4B8]">
-                <span>Primary Focus: MS Wire Nails</span>
+                <span>Industrial Line: MS Wire Nails</span>
                 <span className="text-[#F5F5F2]">GST: {COMPANY_INFO.gstNumber}</span>
               </div>
             </div>

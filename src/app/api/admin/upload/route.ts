@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
       ) {
         return NextResponse.json(
           {
-            error: `Unsupported image type "${file.type || "unknown"}". Allowed: JPG, PNG, WebP, AVIF.`,
+            error: `Unsupported image type "${file.type || "unknown"}". Allowed: JPG, JPEG, PNG, WebP.`,
           },
           { status: 400 }
         );

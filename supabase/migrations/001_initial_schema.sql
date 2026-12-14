@@ -302,7 +302,7 @@ values (
   'product-images',
   true,
   5242880,
-  array['image/jpeg', 'image/png', 'image/webp', 'image/avif']
+  array['image/jpeg', 'image/png', 'image/webp']
 )
 on conflict (id) do update
 set public = excluded.public,

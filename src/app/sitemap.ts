@@ -48,7 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${origin}/products/category/${cat.slug}`,
     lastModified: cat.updated_at ? new Date(cat.updated_at) : now,
     changeFrequency: "weekly",
-    priority: cat.is_primary ? 0.9 : 0.75,
+    priority: 0.75,
   }));
 
   const productRoutes: MetadataRoute.Sitemap = products
@@ -59,7 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ? new Date(product.updated_at)
         : new Date(product.created_at),
       changeFrequency: "weekly",
-      priority: product.is_featured ? 0.95 : 0.8,
+      priority: 0.85,
     }));
 
   const insightRoutes: MetadataRoute.Sitemap = MIGRATED_BLOG_POSTS.map(

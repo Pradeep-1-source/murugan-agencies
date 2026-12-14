@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { HomeAboutStory } from "@/components/sections/HomeAboutStory";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ProductsSection } from "@/components/sections/ProductsSection";
@@ -24,12 +24,27 @@ export function HomeClient({ products, company }: HomeClientProps) {
     PRODUCT_ENQUIRY_OPTIONS[0]
   );
 
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get(
+      "product"
+    );
+    if (!requested) return;
+    const mapped =
+      requested.toLowerCase() === "ms wire nails"
+        ? "Steel Nails (MS Wire Nails)"
+        : requested;
+    const frameId = window.requestAnimationFrame(() => {
+      setSelectedProduct(mapped);
+    });
+    return () => window.cancelAnimationFrame(frameId);
+  }, []);
+
   return (
     <div className="relative bg-[#F5F5F2] text-[#202326]">
       <HomeAboutStory />
       <AboutSection />
       <ProductsSection
-        products={products}
+        products={products ?? []}
         onEnquireProduct={setSelectedProduct}
       />
       <ServicesSection />

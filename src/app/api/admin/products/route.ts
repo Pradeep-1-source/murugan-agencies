@@ -14,6 +14,8 @@ function revalidateCatalogPages(slug?: string) {
   revalidateTag("categories", { expire: 0 });
   revalidatePath("/");
   revalidatePath("/products");
+  revalidatePath("/products/[slug]", "page");
+  revalidatePath("/products/category/[slug]", "page");
   revalidatePath("/sitemap.xml");
   if (slug) {
     revalidatePath(`/products/${slug}`);

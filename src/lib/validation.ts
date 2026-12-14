@@ -9,7 +9,6 @@ export const ALLOWED_IMAGE_MIME_TYPES = [
   "image/jpeg",
   "image/png",
   "image/webp",
-  "image/avif",
 ] as const;
 
 export const MAX_IMAGE_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB
@@ -140,7 +139,7 @@ export function validateProductPayload(body: Record<string, unknown>) {
   if (!name) return { error: "Product name is required." };
   if (!slug) return { error: "Valid product slug is required." };
   if (!isValidHttpOrRelativeUrl(imageUrl)) {
-    return { error: "Primary image URL must be relative or http(s)." };
+    return { error: "Cover image URL must be relative or http(s)." };
   }
   if (!isValidHttpOrRelativeUrl(canonicalUrl)) {
     return { error: "Canonical URL must be relative or http(s)." };
@@ -149,6 +148,16 @@ export function validateProductPayload(body: Record<string, unknown>) {
     return { error: "Social sharing image URL must be relative or http(s)." };
   }
 
+  const normalizedGallery =
+    galleryItems.length > 0
+      ? galleryItems
+      : imageUrl
+        ? [{ url: imageUrl, alt: imageAlt }]
+        : [];
+  const resolvedCoverUrl = imageUrl || normalizedGallery[0]?.url || "";
+  const resolvedCoverAlt =
+    imageAlt || normalizedGallery[0]?.alt || `${name} supplied by Murugan Agencies`;
+
   return {
     data: {
       name,
@@ -156,10 +165,10 @@ export function validateProductPayload(body: Record<string, unknown>) {
       description,
       category_id: categoryId,
       category,
-      image_url: imageUrl,
-      image_alt: imageAlt || `${name} supplied by Murugan Agencies`,
-      gallery: galleryItems.map((g) => g.url),
-      gallery_items: galleryItems,
+      image_url: resolvedCoverUrl,
+      image_alt: resolvedCoverAlt,
+      gallery: normalizedGallery.map((g) => g.url),
+      gallery_items: normalizedGallery,
       sizes,
       specifications,
       price,

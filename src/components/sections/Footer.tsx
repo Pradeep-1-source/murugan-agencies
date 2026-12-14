@@ -79,11 +79,7 @@ export function Footer({
                 <li key={product.id}>
                   <Link
                     href={`/products/${product.seo_slug || product.slug}`}
-                    className={
-                      product.is_featured
-                        ? "font-medium text-silver-100 transition-colors hover:text-accent"
-                        : "text-silver-400 transition-colors hover:text-accent"
-                    }
+                    className="text-silver-300 transition-colors hover:text-accent"
                   >
                     {product.name}
                   </Link>

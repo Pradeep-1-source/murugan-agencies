@@ -1,18 +1,8 @@
 "use client";
 
-import { useMemo, useState, type ChangeEvent, type FormEvent } from "react";
-import {
-  ArrowDown,
-  ArrowUp,
-  Check,
-  Edit3,
-  ImagePlus,
-  Plus,
-  Sparkles,
-  Star,
-  Trash2,
-  X,
-} from "lucide-react";
+import { useMemo, useState, type FormEvent } from "react";
+import { Edit3, Plus, Sparkles, Star, Trash2, X } from "lucide-react";
+import { ProductImageGalleryManager } from "@/components/admin/ProductImageGalleryManager";
 import { SeoLivePreview } from "@/components/admin/SeoLivePreview";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { analyzeProductSeo, buildProductSeoDefaults } from "@/lib/seo";
@@ -146,10 +136,7 @@ export function AdminProductsClient({
 }: AdminProductsClientProps) {
   const [products, setProducts] = useState<SupabaseProduct[]>(initialProducts);
   const [editingForm, setEditingForm] = useState<ProductDraftForm | null>(null);
-  const [editorTab, setEditorTab] = useState<"details" | "images" | "seo">(
-    "details"
-  );
-  const [uploading, setUploading] = useState(false);
+  const [editorTab, setEditorTab] = useState<"details" | "seo">("details");
   const [saving, setSaving] = useState(false);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [banner, setBanner] = useState<{
@@ -202,70 +189,6 @@ export function AdminProductsClient({
     if (!syntheticProductForPreview) return null;
     return analyzeProductSeo(syntheticProductForPreview, products, siteOrigin);
   }, [syntheticProductForPreview, products, siteOrigin]);
-
-  const handleUploadFiles = async (e: ChangeEvent<HTMLInputElement>) => {
-    const fileList = e.target.files;
-    if (!fileList || fileList.length === 0 || !editingForm) return;
-
-    setUploading(true);
-    setBanner(null);
-
-    try {
-      const formData = new FormData();
-      formData.append("folder", "products");
-      for (const file of Array.from(fileList)) {
-        formData.append("files", file);
-      }
-
-      const res = await fetch("/api/admin/upload", {
-        method: "POST",
-        body: formData,
-      });
-      const data = (await res.json().catch(() => ({}))) as {
-        uploaded?: { url: string; alt: string }[];
-        error?: string;
-      };
-
-      if (!res.ok || !data.uploaded) {
-        setBanner({
-          type: "err",
-          text: data.error || "Failed to upload image files.",
-        });
-        return;
-      }
-
-      const uploadedItems = data.uploaded.map((u) => ({
-        url: u.url,
-        alt:
-          editingForm.name.trim()
-            ? `${editingForm.name.trim()} — Murugan Agencies`
-            : u.alt,
-      }));
-
-      setEditingForm((prev) => {
-        if (!prev) return prev;
-        const mergedGallery = [...prev.gallery_items, ...uploadedItems];
-        const primaryUrl = prev.image_url || mergedGallery[0]?.url || "";
-        const primaryAlt = prev.image_alt || mergedGallery[0]?.alt || "";
-        return {
-          ...prev,
-          image_url: primaryUrl,
-          image_alt: primaryAlt,
-          social_image: prev.social_image || primaryUrl,
-          social_image_alt: prev.social_image_alt || primaryAlt,
-          gallery_items: mergedGallery,
-        };
-      });
-
-      setBanner({
-        type: "ok",
-        text: `Uploaded ${data.uploaded.length} image(s) cleanly.`,
-      });
-    } finally {
-      setUploading(false);
-      e.target.value = "";
-    }
-  };
 
   const handleAutoSeo = () => {
     if (!editingForm) return;
@@ -371,11 +294,7 @@ export function AdminProductsClient({
         const next = isEdit
           ? prev.map((item) => (item.id === saved.id ? saved : item))
           : [saved, ...prev];
-        return [...next].sort(
-          (a, b) =>
-            Number(b.is_featured) - Number(a.is_featured) ||
-            a.display_order - b.display_order
-        );
+        return [...next].sort((a, b) => a.display_order - b.display_order);
       });
 
       setEditingForm(null);
@@ -384,6 +303,80 @@ export function AdminProductsClient({
         text: isEdit
           ? `Updated "${saved.name}".`
           : `Created "${saved.name}".`,
+      });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleToggleStatus = async (product: SupabaseProduct) => {
+    const nextStatus: ProductStatus =
+      product.status === "published" ? "draft" : "published";
+    setSaving(true);
+    setBanner(null);
+
+    try {
+      const res = await fetch(`/api/admin/products/${product.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: product.name,
+          slug: product.slug,
+          description: product.description,
+          category_id: product.category_id,
+          category: product.category,
+          image_url: product.image_url,
+          image_alt: product.image_alt,
+          gallery_items:
+            product.gallery_items.length > 0
+              ? product.gallery_items
+              : product.gallery.map((url) => ({
+                  url,
+                  alt: product.image_alt || product.name,
+                })),
+          sizes: product.sizes,
+          specifications: product.specifications,
+          price: product.price,
+          is_featured: product.is_featured,
+          display_order: product.display_order,
+          status: nextStatus,
+          seo_title: product.seo_title,
+          meta_description: product.meta_description,
+          seo_slug: product.seo_slug,
+          focus_keyword: product.focus_keyword,
+          secondary_keywords: product.secondary_keywords,
+          canonical_url: product.canonical_url,
+          og_title: product.og_title,
+          og_description: product.og_description,
+          social_image: product.social_image,
+          social_image_alt: product.social_image_alt,
+          robots_index: product.robots_index,
+          source_url: product.source_url,
+        }),
+      });
+
+      const data = (await res.json().catch(() => ({}))) as {
+        product?: SupabaseProduct;
+        error?: string;
+      };
+      if (!res.ok || !data.product) {
+        setBanner({
+          type: "err",
+          text: data.error || "Unable to update product publish status.",
+        });
+        return;
+      }
+
+      const updated = data.product;
+      setProducts((prev) =>
+        prev.map((item) => (item.id === updated.id ? updated : item))
+      );
+      setBanner({
+        type: "ok",
+        text:
+          nextStatus === "published"
+            ? `Published "${updated.name}" — now visible on the public website.`
+            : `Unpublished "${updated.name}" — moved to draft (hidden from public website).`,
       });
     } finally {
       setSaving(false);
@@ -424,8 +417,8 @@ export function AdminProductsClient({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <p className="font-mono text-xs text-silver-400">
-          Showing {products.length} catalog products (Steel Nails prioritized as
-          Featured).
+          Showing {products.length} catalog products. Every published product
+          automatically displays on the public website.
         </p>
         <MagneticButton
           type="button"
@@ -474,9 +467,8 @@ export function AdminProductsClient({
             <div className="flex flex-wrap items-center gap-2">
               {(
                 [
-                  ["details", "1. Details & Specs"],
-                  ["images", "2. Images & Alt Text"],
-                  ["seo", "3. SEO & Preview"],
+                  ["details", "1. Details & Product Images"],
+                  ["seo", "2. SEO & Preview"],
                 ] as const
               ).map(([tabKey, label]) => (
                 <button
@@ -753,192 +745,37 @@ export function AdminProductsClient({
                   }
                   className="h-4 w-4 accent-[#d95b26]"
                 />
-                <span>
-                  Featured Primary Product (Highlighted alongside Steel Nails)
-                </span>
+                <span>Featured Product Badge (Optional highlight)</span>
               </label>
-            </div>
-          )}
 
-          {editorTab === "images" && (
-            <div className="space-y-5">
-              <div className="flex flex-col gap-4 border border-dashed border-steel-border-strong bg-graphite-950/70 p-5 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="font-mono text-xs text-silver-200 uppercase">
-                    Upload Product Images (JPG, PNG, WebP, AVIF — Max 5 MB)
-                  </p>
-                  <p className="mt-1 text-xs text-silver-400">
-                    Multiple images supported. Descriptive filenames and alt text
-                    improve image SEO and accessibility.
-                  </p>
-                </div>
-                <label className="inline-flex cursor-pointer items-center gap-2 bg-accent px-4 py-2.5 font-mono text-xs font-semibold text-graphite-950 uppercase hover:bg-accent-hover">
-                  <ImagePlus className="h-4 w-4" />
-                  <span>{uploading ? "Uploading..." : "Select Images"}</span>
-                  <input
-                    type="file"
-                    multiple
-                    accept="image/jpeg,image/png,image/webp,image/avif"
-                    disabled={uploading}
-                    onChange={handleUploadFiles}
-                    className="sr-only"
-                  />
-                </label>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <label className="block font-mono text-[10px] text-silver-400 uppercase">
-                    Primary Image URL
-                  </label>
-                  <input
-                    type="text"
-                    value={editingForm.image_url}
-                    onChange={(e) =>
-                      setEditingForm({
-                        ...editingForm,
-                        image_url: e.target.value,
-                      })
-                    }
-                    className={inputCls}
-                  />
-                </div>
-                <div>
-                  <label className="block font-mono text-[10px] text-silver-400 uppercase">
-                    Primary Image Alt Text *
-                  </label>
-                  <input
-                    type="text"
-                    value={editingForm.image_alt}
-                    onChange={(e) =>
-                      setEditingForm({
-                        ...editingForm,
-                        image_alt: e.target.value,
-                      })
-                    }
-                    placeholder="Describe this steel product clearly"
-                    className={inputCls}
-                  />
-                </div>
-              </div>
-
-              {/* Gallery Manager */}
-              <div className="space-y-3">
-                <p className="font-mono text-[10px] tracking-[0.14em] text-silver-400 uppercase">
-                  Gallery Images ({editingForm.gallery_items.length})
-                </p>
-                {editingForm.gallery_items.map((item, idx) => {
-                  const isPrimary = item.url === editingForm.image_url;
-                  return (
-                    <div
-                      key={`${item.url}-${idx}`}
-                      className="grid grid-cols-1 items-center gap-3 border border-steel-border bg-graphite-950 p-3 sm:grid-cols-12"
-                    >
-                      <div className="aspect-[16/10] overflow-hidden bg-graphite-900 sm:col-span-3">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={item.url}
-                          alt={item.alt || editingForm.name}
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
-                      <div className="space-y-2 sm:col-span-6">
-                        <p className="truncate font-mono text-[10px] text-silver-500">
-                          {item.url}
-                        </p>
-                        <input
-                          type="text"
-                          value={item.alt}
-                          placeholder="Editable image alt text"
-                          onChange={(e) => {
-                            const next = [...editingForm.gallery_items];
-                            next[idx] = { ...next[idx], alt: e.target.value };
-                            setEditingForm({
-                              ...editingForm,
-                              gallery_items: next,
-                            });
-                          }}
-                          className="h-9 w-full border border-steel-border bg-graphite-900 px-2.5 text-xs text-silver-100"
-                        />
-                      </div>
-                      <div className="flex flex-wrap items-center gap-1.5 sm:col-span-3 sm:justify-end">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setEditingForm({
-                              ...editingForm,
-                              image_url: item.url,
-                              image_alt: item.alt || editingForm.image_alt,
-                            })
-                          }
-                          className={cn(
-                            "inline-flex items-center gap-1 border px-2 py-1 font-mono text-[10px] uppercase",
-                            isPrimary
-                              ? "border-accent bg-accent/20 text-accent"
-                              : "border-steel-border text-silver-300 hover:border-accent"
-                          )}
-                        >
-                          <Check className="h-3 w-3" />
-                          <span>{isPrimary ? "Primary" : "Set Primary"}</span>
-                        </button>
-                        {idx > 0 && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const next = [...editingForm.gallery_items];
-                              [next[idx - 1], next[idx]] = [
-                                next[idx],
-                                next[idx - 1],
-                              ];
-                              setEditingForm({
-                                ...editingForm,
-                                gallery_items: next,
-                              });
-                            }}
-                            className="border border-steel-border p-1 text-silver-400 hover:text-silver-100"
-                          >
-                            <ArrowUp className="h-3.5 w-3.5" />
-                          </button>
-                        )}
-                        {idx < editingForm.gallery_items.length - 1 && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const next = [...editingForm.gallery_items];
-                              [next[idx + 1], next[idx]] = [
-                                next[idx],
-                                next[idx + 1],
-                              ];
-                              setEditingForm({
-                                ...editingForm,
-                                gallery_items: next,
-                              });
-                            }}
-                            className="border border-steel-border p-1 text-silver-400 hover:text-silver-100"
-                          >
-                            <ArrowDown className="h-3.5 w-3.5" />
-                          </button>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const next = editingForm.gallery_items.filter(
-                              (_, i) => i !== idx
-                            );
-                            setEditingForm({
-                              ...editingForm,
-                              gallery_items: next,
-                            });
-                          }}
-                          className="border border-steel-border p-1 text-silver-400 hover:text-red-400"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
+              <ProductImageGalleryManager
+                productName={editingForm.name}
+                coverUrl={editingForm.image_url}
+                coverAlt={editingForm.image_alt}
+                galleryItems={editingForm.gallery_items}
+                onChange={({ coverUrl, coverAlt, galleryItems }) =>
+                  setEditingForm((prev) =>
+                    prev
+                      ? {
+                          ...prev,
+                          image_url: coverUrl,
+                          image_alt: coverAlt,
+                          social_image:
+                            !prev.social_image ||
+                            prev.social_image === prev.image_url
+                              ? coverUrl
+                              : prev.social_image,
+                          social_image_alt:
+                            !prev.social_image_alt ||
+                            prev.social_image_alt === prev.image_alt
+                              ? coverAlt
+                              : prev.social_image_alt,
+                          gallery_items: galleryItems,
+                        }
+                      : prev
+                  )
+                }
+              />
             </div>
           )}
 
@@ -1160,13 +997,19 @@ export function AdminProductsClient({
             className="grid grid-cols-1 items-center gap-4 p-4 sm:grid-cols-12"
           >
             <div className="flex items-center gap-4 sm:col-span-5">
-              <div className="h-14 w-20 shrink-0 overflow-hidden bg-graphite-950">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={product.image_url}
-                  alt={product.image_alt || product.name}
-                  className="h-full w-full object-cover"
-                />
+              <div className="flex h-14 w-20 shrink-0 items-center justify-center overflow-hidden bg-graphite-950">
+                {product.image_url ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={product.image_url}
+                    alt={product.image_alt || product.name}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <span className="font-mono text-[9px] text-silver-500 uppercase">
+                    No Img
+                  </span>
+                )}
               </div>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
@@ -1204,7 +1047,20 @@ export function AdminProductsClient({
               </span>
             </div>
 
-            <div className="flex items-center justify-end gap-2 sm:col-span-3">
+            <div className="flex flex-wrap items-center justify-end gap-2 sm:col-span-3">
+              <button
+                type="button"
+                disabled={saving}
+                onClick={() => handleToggleStatus(product)}
+                className={cn(
+                  "border px-2.5 py-1.5 font-mono text-[10px] uppercase transition-colors disabled:opacity-50",
+                  product.status === "published"
+                    ? "border-steel-border text-silver-300 hover:border-amber-500/60 hover:text-amber-300"
+                    : "border-emerald-500/40 text-emerald-300 hover:border-emerald-400"
+                )}
+              >
+                {product.status === "published" ? "Unpublish" : "Publish"}
+              </button>
               <button
                 type="button"
                 onClick={() => {

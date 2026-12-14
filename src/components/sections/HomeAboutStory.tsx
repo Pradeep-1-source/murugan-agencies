@@ -743,7 +743,7 @@ export function HomeAboutStory() {
         >
           <div className="px-6 text-center">
             <p className="font-mono text-[11px] tracking-[0.26em] text-accent uppercase">
-              Primary Product • MS Wire Nails
+              Signature Industrial Line • MS Wire Nails
             </p>
             <h2 className="mt-3 font-display text-4xl leading-[0.95] font-bold tracking-[-0.03em] text-silver-100 uppercase sm:text-6xl lg:text-7xl">
               BUILT TO HOLD.
@@ -814,7 +814,7 @@ export function HomeAboutStory() {
                   </div>
                   <div>
                     <dt className="font-mono text-[10px] tracking-[0.16em] text-silver-500 uppercase">
-                      Primary Product
+                      Signature Line
                     </dt>
                     <dd className="mt-1 text-xs font-medium text-silver-100">
                       Steel Nails (MS Wire Nails)

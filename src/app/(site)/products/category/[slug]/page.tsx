@@ -119,9 +119,7 @@ async function CategoryContent({ params }: CategoryPageProps) {
         <div className="mb-10 grid grid-cols-1 gap-6 border-b border-[#D8DCDE] pb-10 lg:grid-cols-12 lg:items-end">
           <div className="space-y-3 lg:col-span-8">
             <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#E66A2C] uppercase">
-              {category.is_primary
-                ? "Primary Business Focus • Category"
-                : "Product Category"}
+              Product Category
             </p>
             <h1 className="font-display text-4xl leading-[0.98] font-bold tracking-tight text-[#202326] uppercase sm:text-6xl">
               {category.name}
