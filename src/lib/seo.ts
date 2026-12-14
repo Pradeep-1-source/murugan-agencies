@@ -23,31 +23,29 @@ export const DEFAULT_COMPANY_SETTINGS: CompanySettingsRecord = {
 export const DEFAULT_SEO_SETTINGS: SeoSettingsRecord = {
   id: 1,
   site_title:
-    "Murugan Agencies Madurai | Steel Nails Manufacturers & MS Wire Nails Supplier",
+    "Murugan Agencies Madurai | MS Wire Nails, Steel Rods & Hardware Supplier",
   meta_description:
-    "Murugan Agencies Madurai — Steel nails manufacturers and MS wire nails supplier alongside steel rods, MS wire, and J-bolts for builders and dealers.",
+    "Murugan Agencies in Madurai, Tamil Nadu — Trusted supplier of MS wire nails, steel rods, and MS wire for builders, hardware stores, and wholesale buyers.",
   keywords: [
-    "Steel Nails Manufacturers",
+    "Murugan Agencies",
     "MS Wire Nails",
     "Steel Nails Supplier",
+    "Wire Nails Wholesale",
     "Steel Rods Supplier",
+    "MS Wire Supplier",
+    "Hardware Products Supplier",
+    "Madurai",
+    "Tamil Nadu",
     "Murugan Agencies Madurai",
-    "Industrial Steel Nails",
-    "Wire Nails Supplier",
-    "Steel Nails Wholesale",
-    "Steel Rods",
-    "MS Wire",
-    "J-Bolts",
-    "Murugan Agencies",
   ],
   canonical_url: "",
   default_og_image: "/images/products/ms-wire-nails.webp",
   default_og_image_alt:
     "Murugan Agencies Madurai MS Wire Nails and industrial steel products",
   og_title:
-    "Murugan Agencies Madurai | Steel Nails Manufacturers & MS Wire Nails",
+    "Murugan Agencies Madurai | MS Wire Nails & Steel Rods Supplier",
   og_description:
-    "Trusted MS wire nails, steel rods supplier, MS wire, and J-bolts from Murugan Agencies in Melur, Madurai for builders and hardware dealers.",
+    "MS wire nails, steel rods, and MS wire supplied by Murugan Agencies in Melur, Madurai for builders and wholesale hardware dealers.",
   twitter_card_image: "/images/products/ms-wire-nails.webp",
   twitter_card_image_alt: "Murugan Agencies MS Wire Nails primary showcase",
   robots_index: true,

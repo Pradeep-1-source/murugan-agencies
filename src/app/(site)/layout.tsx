@@ -18,12 +18,14 @@ export default async function SiteLayout({
   ]);
 
   return (
-    <SmoothScrollProvider>
-      <Suspense fallback={<header className="h-16 sm:h-20" />}>
-        <Navbar companyName={company.name} />
-      </Suspense>
-      <main className="flex-1">{children}</main>
-      <Footer company={company} products={products} />
-    </SmoothScrollProvider>
+    <div className="flex min-h-screen flex-col bg-[#F5F5F2] text-[#202326]">
+      <SmoothScrollProvider>
+        <Suspense fallback={<header className="h-16 bg-[#17191B] sm:h-20" />}>
+          <Navbar companyName={company.name} />
+        </Suspense>
+        <main className="flex-1">{children}</main>
+        <Footer company={company} products={products} />
+      </SmoothScrollProvider>
+    </div>
   );
 }

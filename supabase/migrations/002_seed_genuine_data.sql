@@ -46,17 +46,6 @@ insert into public.categories (
   'High-tensile mild steel (MS) wire supplied for fencing, structural reinforcement, and general hardware projects.',
   false,
   3
-),
-(
-  'Industrial Fasteners',
-  'industrial-fasteners',
-  'Industrial J-bolts for heavy-duty mechanical assemblies and structural anchoring.',
-  '/images/categories/j-bolts.webp',
-  'Threaded industrial J-bolts for heavy-duty assemblies',
-  'Industrial J-Bolts | Heavy-Duty Fasteners — Murugan Agencies',
-  'Threaded industrial J-bolts for structural anchoring and heavy-duty mechanical assemblies supplied by Murugan Agencies.',
-  false,
-  4
 )
 on conflict (slug) do nothing;
 
@@ -239,64 +228,6 @@ select
 from public.categories c where c.slug = 'industrial-wire'
 on conflict (slug) do nothing;
 
-insert into public.products (
-  name,
-  slug,
-  description,
-  category_id,
-  category,
-  image_url,
-  image_alt,
-  gallery,
-  sizes,
-  specifications,
-  price,
-  is_featured,
-  display_order,
-  status,
-  seo_title,
-  meta_description,
-  seo_slug,
-  focus_keyword,
-  secondary_keywords,
-  og_title,
-  og_description,
-  social_image,
-  social_image_alt,
-  robots_index,
-  source_url
-)
-select
-  'J-Bolts',
-  'j-bolts',
-  'Industrial fasteners for heavy-duty mechanical assemblies and structural anchoring requirements.',
-  c.id,
-  'Industrial Fasteners',
-  '/images/products/j-bolts.webp',
-  'Threaded steel J-bolts for structural anchoring and heavy-duty mechanical assemblies',
-  '[
-    {"url": "/images/products/j-bolts.webp", "alt": "Threaded industrial J-bolts"}
-  ]'::jsonb,
-  '{}',
-  '[]'::jsonb,
-  null,
-  false,
-  4,
-  'published',
-  'Industrial J-Bolts & Anchoring Fasteners | Murugan Agencies',
-  'Industrial J-bolts for structural anchoring and heavy-duty mechanical assemblies supplied by Murugan Agencies.',
-  'j-bolts',
-  'J-Bolts',
-  array['Industrial J-Bolts', 'Anchor J-Bolts', 'Hardware Fasteners'],
-  'J-Bolts | Murugan Agencies',
-  'Heavy-duty threaded J-bolts for structural anchoring and industrial hardware.',
-  '/images/products/j-bolts.webp',
-  'Threaded industrial J-bolts',
-  true,
-  'https://muruganagancies.wixsite.com/murugan-agencies'
-from public.categories c where c.slug = 'industrial-fasteners'
-on conflict (slug) do nothing;
-
 -- 3. Company Settings Singleton
 insert into public.company_settings (
   id,
@@ -314,15 +245,15 @@ insert into public.company_settings (
 ) values (
   1,
   'Murugan Agencies',
-  'Leading the way in high-grade steel manufacturing. We provide builders and hardware shops with precision-engineered rods, nails, wire, and fasteners designed for maximum durability and industrial reliability.',
-  'Industrial-grade steel rods, MS wire nails, and hardware components for builders and wholesale dealers.',
+  'Leading the way in high-grade steel supply. We provide builders and hardware shops with reliable MS wire nails, steel rods, and MS wire designed for structural durability.',
+  'Industrial-grade MS wire nails, steel rods, and MS wire supplied for builders and wholesale hardware dealers.',
   'From Steel to Strength.',
   '33DQVPM8777A1Z9',
   'Sri Vipul Nagar, Therkutheru, Melur, Madurai, Tamil Nadu - 625122, India',
   '+91 9944731974',
   'muruganagencies@gmail.com',
   'Muru.ganagencies',
-  'Mon - Fri: 09:00 - 18:00',
+  'Monday to Friday, 09:00 AM – 06:00 PM',
   'https://muruganagancies.wixsite.com/murugan-agencies'
 )
 on conflict (id) do nothing;
@@ -348,14 +279,14 @@ insert into public.seo_settings (
   google_analytics_id
 ) values (
   1,
-  'Murugan Agencies | Industrial Steel Nails & Hardware Supply',
-  'Industrial-grade MS wire nails (steel nails), steel rods, MS wire, and J-bolts supplied in Madurai, Tamil Nadu for builders and hardware dealers.',
-  array['Steel Nails Manufacturer', 'MS Wire Nails', 'Industrial Steel Nails', 'Wire Nails Supplier', 'Steel Nails Wholesale', 'Steel Rods', 'MS Wire', 'J-Bolts', 'Murugan Agencies'],
+  'Murugan Agencies Madurai | MS Wire Nails, Steel Rods & Hardware Supplier',
+  'Murugan Agencies in Madurai, Tamil Nadu — Trusted supplier of MS wire nails, steel rods, and MS wire for builders, hardware stores, and wholesale buyers.',
+  array['Murugan Agencies', 'MS Wire Nails', 'Steel Nails Supplier', 'Wire Nails Wholesale', 'Steel Rods Supplier', 'MS Wire Supplier', 'Hardware Products Supplier', 'Madurai', 'Tamil Nadu', 'Murugan Agencies Madurai'],
   '',
   '/images/products/ms-wire-nails.webp',
   'Murugan Agencies MS Wire Nails and industrial steel products',
-  'Murugan Agencies | Engineered Steel Nails & Industrial Supply',
-  'Precision-engineered MS wire nails, steel rods, MS wire, and J-bolts for builders and wholesale hardware dealers.',
+  'Murugan Agencies Madurai | MS Wire Nails & Steel Rods Supplier',
+  'MS wire nails, steel rods, and MS wire supplied by Murugan Agencies in Melur, Madurai for builders and wholesale hardware dealers.',
   '/images/products/ms-wire-nails.webp',
   'Murugan Agencies MS Wire Nails primary showcase',
   true,

@@ -11,7 +11,7 @@ import { STORY_ABOUT_SETTLE_PROGRESS } from "@/components/sections/HomeAboutStor
 import { ScrollTrigger } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
-import { MagneticButton } from "@/components/ui/MagneticButton";
+import { ShinyButton } from "@/components/ui/shiny-button";
 
 interface NavbarProps {
   companyName?: string;
@@ -72,8 +72,8 @@ export function Navbar({ companyName = COMPANY_INFO.name }: NavbarProps) {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
         scrolled || mobileOpen
-          ? "border-b border-steel-border bg-graphite-950/92 backdrop-blur-md"
-          : "border-b border-transparent bg-graphite-950/55 backdrop-blur-sm"
+          ? "border-b border-[#AEB4B8]/20 bg-[#17191B]/95 shadow-sm backdrop-blur-md"
+          : "border-b border-white/10 bg-[#17191B]/70 backdrop-blur-md"
       )}
     >
       <Container>
@@ -163,14 +163,15 @@ export function Navbar({ companyName = COMPANY_INFO.name }: NavbarProps) {
           </nav>
 
           <div className="hidden items-center lg:flex">
-            <MagneticButton
+            <ShinyButton
               href="/#contact"
-              variant="primary"
               size="sm"
+              tone="orange"
               onClick={(e) => handleNavClick(e, "/#contact")}
             >
-              Enquire Now
-            </MagneticButton>
+              <span>Enquire Now</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </ShinyButton>
           </div>
 
           <button
@@ -210,15 +211,16 @@ export function Navbar({ companyName = COMPANY_INFO.name }: NavbarProps) {
               </nav>
 
               <div className="mt-5 pt-2">
-                <MagneticButton
+                <ShinyButton
                   href="/#contact"
-                  variant="primary"
                   size="md"
+                  tone="orange"
                   className="w-full"
                   onClick={(e) => handleNavClick(e, "/#contact")}
                 >
-                  Enquire Now
-                </MagneticButton>
+                  <span>Enquire Now</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </ShinyButton>
               </div>
             </Container>
           </motion.div>

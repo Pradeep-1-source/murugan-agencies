@@ -1,38 +1,87 @@
 @import "tailwindcss";
 
+@property --gradient-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@property --gradient-angle-offset {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@property --gradient-percent {
+  syntax: "<percentage>";
+  initial-value: 5%;
+  inherits: false;
+}
+
+@property --gradient-shine {
+  syntax: "<color>";
+  initial-value: #ffffff;
+  inherits: false;
+}
+
 :root {
-  --bg-primary: #090b0e;
-  --bg-surface: #111419;
-  --bg-elevated: #171b22;
-  --text-primary: #f1efe9;
-  --text-secondary: #aeb6c2;
-  --text-muted: #6f7785;
-  --accent-orange: #d95b26;
-  --accent-orange-hover: #e56c38;
-  --border-subtle: rgba(241, 239, 233, 0.09);
-  --border-strong: rgba(241, 239, 233, 0.22);
+  /* Public Industrial Editorial Palette (Warm White + Selective Charcoal) */
+  --bg-primary: #f5f5f2;
+  --bg-secondary: #e5e7e8;
+  --bg-surface: #ffffff;
+  --bg-charcoal: #17191b;
+  --bg-charcoal-deep: #24272a;
+  --text-primary: #202326;
+  --text-secondary: #70777d;
+  --accent-orange: #e66a2c;
+  --accent-orange-hover: #d1581c;
+  --accent-silver: #aeb4b8;
+  --border-light: #d8dcde;
+  --border-subtle: rgba(241, 239, 233, 0.12);
+  --border-strong: rgba(241, 239, 233, 0.24);
 }
 
 @theme inline {
-  --color-graphite-950: #090b0e;
-  --color-graphite-900: #111419;
-  --color-graphite-800: #171b22;
+  /* Light Editorial Surfaces */
+  --color-warm-white: #f5f5f2;
+  --color-steel-grey: #e5e7e8;
+  --color-light-surface: #ffffff;
+  --color-border-light: #d8dcde;
+  --color-ink: #202326;
+  --color-ink-muted: #70777d;
+  --color-metallic: #aeb4b8;
 
-  --color-silver-100: #f1efe9;
-  --color-silver-200: #d6dbe2;
-  --color-silver-300: #aeb6c2;
-  --color-silver-400: #87909e;
-  --color-silver-500: #6f7785;
+  /* Selective Charcoal & Admin Dark Surfaces */
+  --color-graphite-950: #17191b;
+  --color-graphite-900: #24272a;
+  --color-graphite-800: #2e3236;
 
-  --color-accent: #d95b26;
-  --color-accent-hover: #e56c38;
+  --color-silver-100: #f5f5f2;
+  --color-silver-200: #e5e7e8;
+  --color-silver-300: #aeb4b8;
+  --color-silver-400: #8a9299;
+  --color-silver-500: #70777d;
 
-  --color-steel-border: rgba(241, 239, 233, 0.09);
+  --color-accent: #e66a2c;
+  --color-accent-hover: #cf591d;
+
+  --color-steel-border: rgba(241, 239, 233, 0.11);
   --color-steel-border-strong: rgba(241, 239, 233, 0.22);
 
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --animate-marquee: marquee var(--duration, 40s) linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap, 1.5rem)));
+  }
 }
 
 html {
@@ -52,6 +101,123 @@ body {
 }
 
 ::selection {
-  background-color: rgba(217, 91, 38, 0.28);
-  color: #f1efe9;
+  background-color: rgba(230, 106, 44, 0.22);
+  color: #202326;
+}
+
+/* =============================================================================
+   SHINY BUTTON (Murugan Agencies — Dark Charcoal + Industrial Orange & Silver)
+   ============================================================================= */
+.shiny-cta {
+  --shiny-cta-bg: #17191b;
+  --shiny-cta-bg-subtle: #24272a;
+  --shiny-cta-fg: #ffffff;
+  --shiny-cta-highlight: #e66a2c;
+  --shiny-cta-highlight-subtle: #aeb4b8;
+  --animation: gradient-angle linear infinite;
+  --duration: 4s;
+  --transition: 600ms cubic-bezier(0.25, 1, 0.5, 1);
+
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  outline-offset: 4px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--shiny-cta-fg);
+  border: 1.5px solid transparent;
+  border-radius: 0.25rem;
+  background:
+    linear-gradient(var(--shiny-cta-bg), var(--shiny-cta-bg)) padding-box,
+    conic-gradient(
+      from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
+      #34393e 0%,
+      var(--shiny-cta-highlight) 14%,
+      #ffffff 22%,
+      var(--shiny-cta-highlight-subtle) 32%,
+      #34393e 46%
+    )
+    border-box;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 10px 24px -14px rgba(23, 25, 27, 0.45);
+  transition: var(--transition);
+  transition-property: --gradient-angle-offset, transform, box-shadow;
+  animation: var(--animation) var(--duration);
+}
+
+.shiny-cta--accent {
+  --shiny-cta-bg: #e66a2c;
+  --shiny-cta-bg-subtle: #cf591d;
+  --shiny-cta-highlight: #ffffff;
+  --shiny-cta-highlight-subtle: #aeb4b8;
+  background:
+    linear-gradient(var(--shiny-cta-bg), var(--shiny-cta-bg)) padding-box,
+    conic-gradient(
+      from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
+      #b94c16 0%,
+      #ffffff 16%,
+      #aeb4b8 28%,
+      #cf591d 45%
+    )
+    border-box;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+    0 12px 28px -12px rgba(230, 106, 44, 0.52);
+}
+
+.shiny-cta::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  transform: translateX(-110%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.22),
+    rgba(174, 180, 184, 0.16),
+    transparent
+  );
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.shiny-cta:active {
+  transform: translateY(1px);
+}
+
+.shiny-cta > span {
+  z-index: 1;
+  position: relative;
+}
+
+.shiny-cta:is(:hover, :focus-visible) {
+  --gradient-angle-offset: 90deg;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
+    0 14px 30px -12px rgba(230, 106, 44, 0.45);
+}
+
+.shiny-cta:is(:hover, :focus-visible)::after {
+  transform: translateX(115%) skewX(-18deg);
+}
+
+@keyframes gradient-angle {
+  to {
+    --gradient-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shiny-cta,
+  .shiny-cta::after,
+  .animate-marquee {
+    animation: none !important;
+    transition: none !important;
+  }
 }

@@ -1,63 +1,35 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { EditorialTextReveal } from "@/components/animations/EditorialTextReveal";
+import { IndustriesMarquee } from "@/components/ui/industries-marquee";
 import { APPLICATIONS_LIST } from "@/lib/company";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export function ApplicationsSection() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <section
       id="applications"
-      className="border-b border-steel-border bg-graphite-900/30 py-24 sm:py-32"
+      className="border-b border-[#D8DCDE] bg-[#F5F5F2] py-24 text-[#202326] sm:py-28"
     >
       <Container>
-        <div className="mb-14 grid grid-cols-1 gap-6 border-b border-steel-border pb-10 lg:grid-cols-12 lg:items-end">
+        <div className="mb-12 grid grid-cols-1 gap-6 border-b border-[#D8DCDE] pb-10 lg:grid-cols-12 lg:items-end">
           <div className="space-y-3 lg:col-span-8">
-            <p className="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">
-              Applications
+            <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#E66A2C] uppercase">
+              Industries &amp; Applications
             </p>
             <EditorialTextReveal>
-              <h2 className="font-display text-3xl leading-[1.04] font-semibold tracking-[-0.02em] text-silver-100 uppercase sm:text-5xl">
+              <h2 className="font-display text-3xl leading-[1.04] font-semibold tracking-[-0.02em] text-[#202326] uppercase sm:text-5xl">
                 BUILT FOR REAL-WORLD APPLICATIONS.
               </h2>
             </EditorialTextReveal>
           </div>
-          <p className="text-sm leading-relaxed text-silver-400 lg:col-span-4">
-            Supplying structural, carpentry, packaging, retail, and wholesale
-            buyers anchored by our primary steel nail offering.
+          <p className="text-sm leading-relaxed text-[#70777D] lg:col-span-4">
+            Supporting construction, carpentry, packaging, hardware retail, and
+            wholesale buyers anchored by our flagship MS Wire Nails.
           </p>
         </div>
 
-        {/* Hairline-Ruled Architectural Matrix (Zero Boxed SaaS Cards) */}
-        <div className="grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {APPLICATIONS_LIST.map((item, idx) => (
-            <motion.div
-              key={item.code}
-              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18 }}
-              whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.5, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
-              className="group border-t border-steel-border pt-6 transition-colors hover:border-accent/70"
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] tracking-[0.18em] text-accent">
-                  {item.code}
-                </span>
-                <span className="h-1 w-1 rounded-full bg-steel-border-strong transition-colors group-hover:bg-accent" />
-              </div>
-              <h3 className="mt-4 font-display text-xl font-semibold text-silver-100">
-                {item.title}
-              </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-silver-400">
-                {item.summary}
-              </p>
-            </motion.div>
-          ))}
-        </div>
+        <IndustriesMarquee items={APPLICATIONS_LIST} />
       </Container>
     </section>
   );

@@ -14,9 +14,9 @@ import type {
 export const COMPANY_INFO: CompanyInfo = {
   name: "Murugan Agencies",
   heroSubheadline:
-    "Leading the way in high-grade steel manufacturing. We provide builders and hardware shops with precision-engineered rods, nails, wire, and fasteners designed for maximum durability and industrial reliability.",
+    "Leading the way in high-grade steel supply. We provide builders and hardware shops with reliable MS wire nails, steel rods, and MS wire designed for structural durability.",
   tagline:
-    "Industrial-grade steel rods, MS wire nails, and hardware components for builders and wholesale dealers.",
+    "Industrial-grade MS wire nails, steel rods, and MS wire supplied for builders and wholesale hardware dealers.",
   footerTagline: "From Steel to Strength.",
   gstNumber: "33DQVPM8777A1Z9",
   address:
@@ -29,7 +29,7 @@ export const COMPANY_INFO: CompanyInfo = {
   phone: "+91 9944731974",
   email: "muruganagencies@gmail.com",
   instagramHandle: "Muru.ganagencies",
-  businessHours: "Mon - Fri: 09:00 - 18:00",
+  businessHours: "Monday to Friday, 09:00 AM – 06:00 PM",
   sourceUrl: "https://muruganagancies.wixsite.com/murugan-agencies",
 };
 
@@ -74,19 +74,19 @@ export const STEEL_NAIL_GALLERY = [
 ] as const;
 
 export const STEEL_NAIL_PACKAGING = {
-  title: "MURUGAN AGENCY WIRE NAILS PACK.",
-  eyebrow: "Official Product Packaging • Wire Nails",
+  title: "BUILT TO HOLD. READY TO DELIVER.",
+  eyebrow: "OFFICIAL PRODUCT PACKAGING",
   description:
-    "MS Wire Nails from Murugan Agencies are dispatched in dedicated woven wholesale sacks bearing the Murugan Agency Wire Nails branding — built for hardware stores, timber yards, and bulk construction site deliveries.",
+    "Murugan Agency MS Wire Nails, carefully packed for wholesale supply to builders, hardware stores, and construction requirements.",
   imageSrc: "/images/company/murugan-packaging-bag.jpg",
   imageAlt:
-    "Murugan Agency Wire Nails wholesale woven packaging sack stacked on warehouse pallets",
+    "Official Murugan Agency Wire Nails woven wholesale packaging sack stacked on pallets",
   width: 767,
   height: 1024,
   highlights: [
-    "Official Murugan Agency Wire Nails sack packaging",
-    "Stacked & pallet-ready for wholesale dispatch",
-    "Direct bulk enquiry support across Madurai & Tamil Nadu",
+    "Official Murugan Agency Wire Nails printed wholesale sack",
+    "Pallet-ready dispatch packing for builders & hardware dealers",
+    "Direct bulk enquiry and regional supply support from Madurai",
   ],
 } as const;
 
@@ -116,18 +116,9 @@ export const SECONDARY_PRODUCTS: readonly ProductCategorySummary[] = [
     code: "03",
     name: "MS Wire",
     verifiedSummary:
-      "High-tensile wire for fencing and structural reinforcement.",
+      "High-tensile mild steel wire for fencing and structural reinforcement.",
     imageSrc: "/images/products/ms-wire.webp",
     imageAlt: "Mild Steel (MS) Wire coil",
-  },
-  {
-    id: "j-bolts",
-    code: "04",
-    name: "J-Bolts",
-    verifiedSummary:
-      "Industrial fasteners for heavy-duty mechanical assemblies.",
-    imageSrc: "/images/products/j-bolts.webp",
-    imageAlt: "Threaded industrial J-Bolts",
   },
 ];
 
@@ -192,9 +183,9 @@ export const APPLICATIONS_LIST: readonly ApplicationItem[] = [
   },
   {
     code: "06",
-    title: "Industrial & Construction Sites",
+    title: "Industrial Reinforcement",
     summary:
-      "MS wire and J-bolts for industrial facilities, structural reinforcement, and mechanical assemblies.",
+      "High-tensile MS wire and structural steel rods supporting fabrication, fencing, and concrete work.",
   },
 ];
 
@@ -209,7 +200,7 @@ export const WHY_MURUGAN_STRENGTHS: readonly StrengthItem[] = [
     code: "02",
     title: "Supporting hardware product range",
     description:
-      "Complementary supply of steel rods, MS wire, and J-bolts alongside our flagship steel nails.",
+      "Complementary supply of steel rods and mild steel (MS) wire alongside our flagship MS wire nails.",
   },
   {
     code: "03",

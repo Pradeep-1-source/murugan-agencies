@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
-import { MagneticButton } from "@/components/ui/MagneticButton";
+import { ShinyButton } from "@/components/ui/shiny-button";
 import { INITIAL_CATEGORIES } from "@/lib/catalog";
 import {
   getPublicCategories,
@@ -104,7 +104,7 @@ async function CategoryContent({ params }: CategoryPageProps) {
   );
 
   return (
-    <div className="bg-graphite-950 pt-28 pb-24 sm:pt-36 sm:pb-32">
+    <div className="bg-[#F5F5F2] pt-28 pb-24 text-[#202326] sm:pt-36 sm:pb-32">
       <Container>
         <Breadcrumbs
           id={`category-breadcrumb-${category.slug}`}
@@ -116,29 +116,29 @@ async function CategoryContent({ params }: CategoryPageProps) {
           ]}
         />
 
-        <div className="mb-10 grid grid-cols-1 gap-6 border-b border-steel-border pb-10 lg:grid-cols-12 lg:items-end">
+        <div className="mb-10 grid grid-cols-1 gap-6 border-b border-[#D8DCDE] pb-10 lg:grid-cols-12 lg:items-end">
           <div className="space-y-3 lg:col-span-8">
-            <p className="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">
+            <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#E66A2C] uppercase">
               {category.is_primary
                 ? "Primary Business Focus • Category"
                 : "Product Category"}
             </p>
-            <h1 className="font-display text-4xl leading-[0.98] font-bold tracking-tight text-silver-100 uppercase sm:text-6xl">
+            <h1 className="font-display text-4xl leading-[0.98] font-bold tracking-tight text-[#202326] uppercase sm:text-6xl">
               {category.name}
             </h1>
           </div>
-          <p className="text-sm leading-relaxed text-silver-400 lg:col-span-4">
+          <p className="text-sm leading-relaxed text-[#70777D] lg:col-span-4">
             {category.description}
           </p>
         </div>
 
         <nav
           aria-label="Browse categories"
-          className="mb-14 flex flex-wrap items-center gap-2 border-b border-steel-border pb-6"
+          className="mb-14 flex flex-wrap items-center gap-2 border-b border-[#D8DCDE] pb-6"
         >
           <Link
             href="/products"
-            className="border border-steel-border bg-graphite-900/50 px-3 py-1.5 font-mono text-[11px] tracking-wider text-silver-300 uppercase transition-colors hover:border-accent hover:text-silver-100"
+            className="rounded-sm border border-[#D8DCDE] bg-white px-3.5 py-1.5 font-mono text-[11px] tracking-wider text-[#202326] uppercase transition-colors hover:border-[#E66A2C] hover:text-[#E66A2C]"
           >
             All Products
           </Link>
@@ -150,8 +150,8 @@ async function CategoryContent({ params }: CategoryPageProps) {
                 href={`/products/category/${cat.slug}`}
                 className={
                   active
-                    ? "border border-accent bg-accent/15 px-3 py-1.5 font-mono text-[11px] tracking-wider text-silver-100 uppercase"
-                    : "border border-steel-border bg-graphite-900/50 px-3 py-1.5 font-mono text-[11px] tracking-wider text-silver-300 uppercase transition-colors hover:border-accent hover:text-silver-100"
+                    ? "rounded-sm border border-[#E66A2C] bg-[#E66A2C] px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-white uppercase"
+                    : "rounded-sm border border-[#D8DCDE] bg-white px-3.5 py-1.5 font-mono text-[11px] tracking-wider text-[#202326] uppercase transition-colors hover:border-[#E66A2C] hover:text-[#E66A2C]"
                 }
               >
                 {cat.name}
@@ -161,29 +161,30 @@ async function CategoryContent({ params }: CategoryPageProps) {
         </nav>
 
         {matchingProducts.length === 0 ? (
-          <div className="border-t border-steel-border py-16">
-            <p className="text-base text-silver-400">
+          <div className="rounded-md border border-[#D8DCDE] bg-white p-12">
+            <p className="text-base text-[#70777D]">
               No published products currently assigned to {category.name}.
             </p>
             <div className="mt-6">
-              <MagneticButton href="/products" variant="primary" size="md">
-                View All Products
-              </MagneticButton>
+              <ShinyButton href="/products" size="md" tone="charcoal">
+                <span>View All Products</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </ShinyButton>
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
             {matchingProducts.map((product) => {
               const href = `/products/${product.seo_slug || product.slug}`;
               return (
                 <article
                   key={product.id}
-                  className="group flex flex-col justify-between border-t border-steel-border pt-6"
+                  className="group flex flex-col justify-between overflow-hidden rounded-md border border-[#D8DCDE] bg-white p-6"
                 >
                   <div className="space-y-4">
                     <Link
                       href={href}
-                      className="relative block aspect-[16/10] overflow-hidden bg-graphite-900"
+                      className="relative block aspect-[16/10] overflow-hidden rounded-sm border border-[#D8DCDE] bg-[#E5E7E8]"
                     >
                       <Image
                         src={product.image_url}
@@ -195,31 +196,31 @@ async function CategoryContent({ params }: CategoryPageProps) {
                       />
                     </Link>
 
-                    <h2 className="font-display text-2xl font-semibold text-silver-100">
+                    <h2 className="font-display text-2xl font-semibold text-[#202326]">
                       <Link
                         href={href}
-                        className="transition-colors hover:text-accent"
+                        className="transition-colors hover:text-[#E66A2C]"
                       >
                         {product.name}
                       </Link>
                     </h2>
 
-                    <p className="text-sm leading-relaxed text-silver-400">
+                    <p className="text-sm leading-relaxed text-[#70777D]">
                       {product.description}
                     </p>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-steel-border/70 pt-4">
+                  <div className="mt-6 flex items-center justify-between border-t border-[#D8DCDE] pt-4">
                     <Link
                       href={href}
-                      className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.12em] text-silver-200 uppercase transition-colors hover:text-accent"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tracking-[0.12em] text-[#202326] uppercase transition-colors hover:text-[#E66A2C]"
                     >
                       <span>Product Details</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-accent" />
+                      <ArrowUpRight className="h-3.5 w-3.5 text-[#E66A2C]" />
                     </Link>
                     <Link
                       href="/#contact"
-                      className="font-mono text-xs tracking-[0.12em] text-silver-400 uppercase transition-colors hover:text-silver-100"
+                      className="font-mono text-xs font-semibold tracking-[0.12em] text-[#70777D] uppercase transition-colors hover:text-[#E66A2C]"
                     >
                       Request Quote →
                     </Link>
@@ -236,7 +237,7 @@ async function CategoryContent({ params }: CategoryPageProps) {
 
 export default function CategoryPage(props: CategoryPageProps) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-graphite-950" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#F5F5F2]" />}>
       <CategoryContent params={props.params} />
     </Suspense>
   );

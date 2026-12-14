@@ -28,7 +28,7 @@ export function Footer({
   };
 
   return (
-    <footer className="overflow-hidden bg-graphite-950 pt-20 pb-10">
+    <footer className="overflow-hidden bg-[#17191B] pt-20 pb-10 text-[#F5F5F2]">
       <Container>
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           <div className="space-y-4 md:col-span-4">
@@ -61,7 +61,7 @@ export function Footer({
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-silver-300 transition-colors hover:text-accent"
+                    className="text-[#AEB4B8] transition-colors hover:text-[#E66A2C]"
                   >
                     {item.label}
                   </Link>

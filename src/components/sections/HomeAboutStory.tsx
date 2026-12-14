@@ -6,8 +6,9 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { ensureGsapRegistered, gsap, ScrollTrigger } from "@/lib/gsap";
 import { STEEL_NAIL_FRAMES } from "@/lib/steel-nail-frames";
 import { COMPANY_INFO } from "@/lib/company";
+import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { MagneticButton } from "@/components/ui/MagneticButton";
+import { ShinyButton } from "@/components/ui/shiny-button";
 
 const PRELOAD_CONCURRENCY = 8;
 
@@ -597,12 +598,13 @@ export function HomeAboutStory() {
               Raw industrial steel forged into everyday holding power.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <MagneticButton href="#products" variant="primary" size="lg">
-                Explore Steel Nails
-              </MagneticButton>
-              <MagneticButton href="#contact" variant="secondary" size="lg">
-                Request a Quote
-              </MagneticButton>
+              <ShinyButton href="#products" size="lg" tone="orange">
+                <span>Explore Steel Nails</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </ShinyButton>
+              <ShinyButton href="#contact" size="lg" tone="charcoal">
+                <span>Request a Quote</span>
+              </ShinyButton>
             </div>
           </div>
         </section>
@@ -753,12 +755,13 @@ export function HomeAboutStory() {
               From Steel to Strength. Every Nail Has a Purpose.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
-              <MagneticButton href="#products" variant="primary" size="md">
-                Explore Steel Nails
-              </MagneticButton>
-              <MagneticButton href="#contact" variant="secondary" size="md">
-                Request a Quote
-              </MagneticButton>
+              <ShinyButton href="#products" size="md" tone="orange">
+                <span>Explore Steel Nails</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </ShinyButton>
+              <ShinyButton href="#contact" size="md" tone="charcoal">
+                <span>Request a Quote</span>
+              </ShinyButton>
             </div>
           </div>
         </div>
@@ -860,12 +863,13 @@ export function HomeAboutStory() {
 
           <div className="pointer-events-auto flex flex-col items-center gap-4 px-6 text-center">
             <div className="flex flex-wrap items-center justify-center gap-3">
-              <MagneticButton href="#products" variant="primary" size="md">
-                Explore Our Products
-              </MagneticButton>
-              <MagneticButton href="#contact" variant="secondary" size="md">
-                Request a Quote
-              </MagneticButton>
+              <ShinyButton href="#products" size="md" tone="orange">
+                <span>Explore Products</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </ShinyButton>
+              <ShinyButton href="#contact" size="md" tone="charcoal">
+                <span>Request a Quote</span>
+              </ShinyButton>
             </div>
           </div>
         </div>

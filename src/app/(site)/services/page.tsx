@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
-import { MagneticButton } from "@/components/ui/MagneticButton";
+import { ShinyButton } from "@/components/ui/shiny-button";
 import { MANUFACTURING_SERVICES } from "@/lib/company";
 import { getPublicCompanySettings, getPublicSeoSettings } from "@/lib/data-store";
 import { getSiteOrigin, resolveAbsoluteUrl } from "@/lib/seo";
@@ -61,7 +61,7 @@ export default async function ServicesPage() {
   const origin = getSiteOrigin(seo);
 
   return (
-    <div className="bg-graphite-950 pt-28 pb-24 sm:pt-36 sm:pb-32">
+    <div className="bg-[#F5F5F2] pt-28 pb-24 text-[#202326] sm:pt-36 sm:pb-32">
       <Container>
         <Breadcrumbs
           id="services-breadcrumb-jsonld"
@@ -72,28 +72,28 @@ export default async function ServicesPage() {
           ]}
         />
 
-        <div className="mb-14 grid grid-cols-1 gap-6 border-b border-steel-border pb-10 lg:grid-cols-12 lg:items-end">
+        <div className="mb-14 grid grid-cols-1 gap-6 border-b border-[#D8DCDE] pb-10 lg:grid-cols-12 lg:items-end">
           <div className="space-y-3 lg:col-span-8">
-            <p className="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">
+            <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#E66A2C] uppercase">
               Inquiry Services
             </p>
-            <h1 className="font-display text-4xl leading-[0.98] font-bold tracking-tight text-silver-100 uppercase sm:text-6xl">
-              INDUSTRIAL MANUFACTURING SOLUTIONS.
+            <h1 className="font-display text-4xl leading-[0.98] font-bold tracking-tight text-[#202326] uppercase sm:text-6xl">
+              INDUSTRIAL SUPPLY SOLUTIONS.
             </h1>
           </div>
-          <p className="text-sm leading-relaxed text-silver-400 lg:col-span-4">
+          <p className="text-sm leading-relaxed text-[#70777D] lg:col-span-4">
             Explore our core supply lines and request tailored bulk quotations
             for construction, carpentry, packaging, and industrial sites.
           </p>
         </div>
 
-        <div className="divide-y divide-steel-border border-b border-steel-border">
+        <div className="space-y-8">
           {MANUFACTURING_SERVICES.map((service, idx) => (
             <article
               key={service.id}
-              className="grid grid-cols-1 items-center gap-10 py-14 lg:grid-cols-12"
+              className="grid grid-cols-1 items-center gap-8 rounded-lg border border-[#D8DCDE] bg-white p-6 shadow-sm sm:p-8 lg:grid-cols-12 lg:gap-10"
             >
-              <div className="relative aspect-[16/10] overflow-hidden bg-graphite-900 lg:col-span-5">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-sm border border-[#D8DCDE] bg-[#E5E7E8] lg:col-span-5">
                 <Image
                   src={service.imageUrl}
                   alt={service.imageAlt}
@@ -105,26 +105,27 @@ export default async function ServicesPage() {
               </div>
 
               <div className="space-y-4 lg:col-span-7">
-                <p className="font-mono text-xs tracking-[0.16em] text-accent uppercase">
-                  {`${service.code} / Service`}
+                <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#E66A2C] uppercase">
+                  {`${service.code} / Supply Service`}
                 </p>
-                <h2 className="font-display text-3xl font-semibold text-silver-100">
+                <h2 className="font-display text-3xl font-semibold text-[#202326]">
                   {service.name}
                 </h2>
-                <p className="text-base leading-relaxed text-silver-300">
+                <p className="text-base leading-relaxed text-[#70777D]">
                   {service.description}
                 </p>
                 <div className="flex flex-wrap items-center gap-4 pt-2">
-                  <MagneticButton href="/#contact" variant="primary" size="md">
-                    Request a Quote
-                  </MagneticButton>
+                  <ShinyButton href="/#contact" size="md" tone="orange">
+                    <span>Request a Quote</span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </ShinyButton>
                   {SERVICE_PRODUCT_LINKS[service.id] && (
                     <Link
                       href={SERVICE_PRODUCT_LINKS[service.id].href}
-                      className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.12em] text-silver-200 uppercase transition-colors hover:text-accent"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tracking-[0.12em] text-[#202326] uppercase transition-colors hover:text-[#E66A2C]"
                     >
                       <span>{SERVICE_PRODUCT_LINKS[service.id].label}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-accent" />
+                      <ArrowUpRight className="h-3.5 w-3.5 text-[#E66A2C]" />
                     </Link>
                   )}
                 </div>

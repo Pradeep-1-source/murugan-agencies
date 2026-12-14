@@ -25,7 +25,7 @@ export function Breadcrumbs({
     <>
       <JsonLdScript id={id} data={jsonLd} />
       <nav aria-label="Breadcrumb" className="mb-6">
-        <ol className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] tracking-[0.12em] text-silver-500 uppercase">
+        <ol className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] tracking-[0.12em] text-[#70777D] uppercase">
           {items.map((item, idx) => {
             const isLast = idx === items.length - 1;
             return (
@@ -33,17 +33,17 @@ export function Breadcrumbs({
                 {idx > 0 && (
                   <ChevronRight
                     aria-hidden="true"
-                    className="h-3 w-3 text-silver-500/70"
+                    className="h-3 w-3 text-[#AEB4B8]"
                   />
                 )}
                 {isLast ? (
-                  <span aria-current="page" className="text-accent">
+                  <span aria-current="page" className="font-semibold text-[#E66A2C]">
                     {item.name}
                   </span>
                 ) : (
                   <Link
                     href={item.path}
-                    className="transition-colors hover:text-silver-200"
+                    className="transition-colors hover:text-[#202326]"
                   >
                     {item.name}
                   </Link>

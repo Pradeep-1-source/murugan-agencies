@@ -46,21 +46,6 @@ export const INITIAL_CATEGORIES: readonly CategoryRecord[] = [
     is_primary: false,
     display_order: 3,
   },
-  {
-    id: "cat-industrial-fasteners",
-    name: "Industrial Fasteners",
-    slug: "industrial-fasteners",
-    description:
-      "Industrial J-bolts for heavy-duty mechanical assemblies and structural anchoring.",
-    image_url: "/images/categories/j-bolts.webp",
-    image_alt: "Threaded industrial J-bolts for heavy-duty assemblies",
-    seo_title: "Industrial J-Bolts | Heavy-Duty Fasteners — Murugan Agencies",
-    meta_description:
-      "Threaded industrial J-bolts for structural anchoring and heavy-duty mechanical assemblies supplied by Murugan Agencies.",
-    canonical_url: "",
-    is_primary: false,
-    display_order: 4,
-  },
 ];
 
 /**
@@ -218,46 +203,6 @@ export const SUPABASE_READY_PRODUCTS: readonly SupabaseProduct[] = [
       "High-tensile MS wire supplied for construction, fencing, and industrial applications.",
     social_image: "/images/products/ms-wire.webp",
     social_image_alt: "Mild steel MS wire coil",
-    robots_index: true,
-    created_at: "2026-11-22T00:00:00.000Z",
-    source_url: "https://muruganagancies.wixsite.com/murugan-agencies",
-  },
-  {
-    id: "prod-j-bolts",
-    name: "J-Bolts",
-    slug: "j-bolts",
-    description:
-      "Industrial fasteners for heavy-duty mechanical assemblies and structural anchoring requirements.",
-    category_id: "cat-industrial-fasteners",
-    category: "Industrial Fasteners",
-    image_url: "/images/products/j-bolts.webp",
-    image_alt:
-      "Threaded steel J-bolts for structural anchoring and heavy-duty mechanical assemblies",
-    gallery: ["/images/products/j-bolts.webp"],
-    gallery_items: [
-      {
-        url: "/images/products/j-bolts.webp",
-        alt: "Threaded industrial J-bolts",
-      },
-    ],
-    sizes: [],
-    specifications: [],
-    price: null,
-    is_featured: false,
-    display_order: 4,
-    status: "published",
-    seo_title: "Industrial J-Bolts & Anchoring Fasteners | Murugan Agencies",
-    meta_description:
-      "Industrial J-bolts for structural anchoring and heavy-duty mechanical assemblies supplied by Murugan Agencies.",
-    seo_slug: "j-bolts",
-    focus_keyword: "J-Bolts",
-    secondary_keywords: ["Industrial J-Bolts", "Anchor J-Bolts", "Hardware Fasteners"],
-    canonical_url: "",
-    og_title: "J-Bolts | Murugan Agencies",
-    og_description:
-      "Heavy-duty threaded J-bolts for structural anchoring and industrial hardware.",
-    social_image: "/images/products/j-bolts.webp",
-    social_image_alt: "Threaded industrial J-bolts",
     robots_index: true,
     created_at: "2026-11-22T00:00:00.000Z",
     source_url: "https://muruganagancies.wixsite.com/murugan-agencies",

@@ -49,7 +49,7 @@ export default async function InsightsPage() {
   const origin = getSiteOrigin(seo);
 
   return (
-    <div className="bg-graphite-950 pt-28 pb-24 sm:pt-36 sm:pb-32">
+    <div className="bg-[#F5F5F2] pt-28 pb-24 text-[#202326] sm:pt-36 sm:pb-32">
       <Container>
         <Breadcrumbs
           id="insights-breadcrumb-jsonld"
@@ -60,58 +60,58 @@ export default async function InsightsPage() {
           ]}
         />
 
-        <div className="mb-14 border-b border-steel-border pb-10">
-          <p className="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">
+        <div className="mb-14 border-b border-[#D8DCDE] pb-10">
+          <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#E66A2C] uppercase">
             Blog &amp; Material Guides
           </p>
-          <h1 className="mt-3 font-display text-4xl leading-[0.98] font-bold tracking-tight text-silver-100 uppercase sm:text-6xl">
+          <h1 className="mt-3 font-display text-4xl leading-[0.98] font-bold tracking-tight text-[#202326] uppercase sm:text-6xl">
             LATEST INSIGHTS.
           </h1>
         </div>
 
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           {MIGRATED_BLOG_POSTS.map((post, idx) => (
             <article
               key={post.slug}
-              className="group flex flex-col justify-between border-t border-steel-border pt-6"
+              className="group flex flex-col justify-between overflow-hidden rounded-md border border-[#D8DCDE] bg-white p-6"
             >
               <div className="space-y-4">
                 <Link
                   href={`/insights/${post.slug}`}
-                  className="relative block aspect-[16/9] overflow-hidden bg-graphite-900"
+                  className="relative block aspect-[16/9] overflow-hidden rounded-sm border border-[#D8DCDE] bg-[#E5E7E8]"
                 >
                   <Image
                     src={post.coverImage}
                     alt={post.coverAlt}
                     fill
                     priority={idx === 0}
-                    sizes="(min-width: 1024px) 30vw, 100vw"
+                    sizes="(min-width: 1024px) 46vw, 100vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </Link>
-                <p className="font-mono text-[11px] text-silver-500">
+                <p className="font-mono text-[11px] text-[#70777D]">
                   {post.author} • {post.publishedLabel} • {post.readTime}
                 </p>
-                <h2 className="font-display text-2xl font-semibold text-silver-100">
+                <h2 className="font-display text-2xl font-semibold text-[#202326]">
                   <Link
                     href={`/insights/${post.slug}`}
-                    className="transition-colors hover:text-accent"
+                    className="transition-colors hover:text-[#E66A2C]"
                   >
                     {post.title}
                   </Link>
                 </h2>
-                <p className="text-sm leading-relaxed text-silver-400">
+                <p className="text-sm leading-relaxed text-[#70777D]">
                   {post.excerpt}
                 </p>
               </div>
 
-              <div className="mt-6">
+              <div className="mt-6 border-t border-[#D8DCDE] pt-4">
                 <Link
                   href={`/insights/${post.slug}`}
-                  className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.12em] text-silver-200 uppercase transition-colors hover:text-accent"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tracking-[0.12em] text-[#202326] uppercase transition-colors hover:text-[#E66A2C]"
                 >
                   <span>Read Full Article</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-accent" />
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#E66A2C]" />
                 </Link>
               </div>
             </article>

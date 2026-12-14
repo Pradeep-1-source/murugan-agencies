@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { HomeAboutStory } from "@/components/sections/HomeAboutStory";
+import { AboutSection } from "@/components/sections/AboutSection";
 import { ProductsSection } from "@/components/sections/ProductsSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { ApplicationsSection } from "@/components/sections/ApplicationsSection";
@@ -24,8 +25,9 @@ export function HomeClient({ products, company }: HomeClientProps) {
   );
 
   return (
-    <div className="relative bg-graphite-950">
+    <div className="relative bg-[#F5F5F2] text-[#202326]">
       <HomeAboutStory />
+      <AboutSection />
       <ProductsSection
         products={products}
         onEnquireProduct={setSelectedProduct}
