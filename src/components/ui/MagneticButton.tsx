@@ -36,11 +36,11 @@ type MagneticButtonProps = LinkMagneticProps | ButtonMagneticProps;
 
 const variantStyles: Record<MagneticVariant, string> = {
   primary:
-    "bg-accent text-graphite-950 font-semibold hover:bg-accent-hover",
+    "bg-[#FF6B26] text-white font-semibold hover:bg-[#e85a17]",
   secondary:
-    "border border-steel-border-strong bg-transparent text-silver-100 hover:border-silver-200 hover:bg-graphite-900",
+    "border border-[#343A40] bg-[#1C2023] text-white hover:border-[#FF6B26] hover:bg-[#24292D]",
   ghost:
-    "text-silver-200 hover:text-silver-100",
+    "text-[#B8BEC4] hover:text-white",
 };
 
 const sizeStyles: Record<MagneticSize, string> = {

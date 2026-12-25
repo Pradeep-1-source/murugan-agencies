@@ -135,7 +135,7 @@ export default async function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-[#F5F5F2] text-[#202326]">
+      <body className="flex min-h-full flex-col bg-[#111315] text-[#FFFFFF]">
         <JsonLdScript id="schema-organization" data={organizationLd} />
         <JsonLdScript id="schema-website" data={websiteLd} />
         {analyticsActive && (

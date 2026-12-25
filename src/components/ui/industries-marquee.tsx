@@ -29,34 +29,34 @@ export function IndustryApplicationCard({
   return (
     <article
       className={cn(
-        "group flex w-[300px] shrink-0 flex-col justify-between rounded-md border border-[#D8DCDE] bg-white p-6 transition-all duration-300 hover:border-[#E66A2C]/65 hover:shadow-[0_12px_32px_-16px_rgba(32,35,38,0.18)] sm:w-[330px]",
+        "group flex w-[300px] shrink-0 flex-col justify-between rounded-md border border-[#343A40] bg-[#1C2023] p-6 shadow-[0_14px_34px_-18px_rgba(0,0,0,0.75)] transition-all duration-300 hover:border-[#FF6B26]/70 sm:w-[330px]",
         className
       )}
     >
       <div>
-        <div className="flex items-center justify-between border-b border-[#D8DCDE]/80 pb-4">
+        <div className="flex items-center justify-between border-b border-[#343A40] pb-4">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-sm bg-[#F5F5F2] text-[#E66A2C] ring-1 ring-[#D8DCDE] transition-colors group-hover:bg-[#E66A2C] group-hover:text-white">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-sm bg-[#151719] text-[#FF6B26] ring-1 ring-[#343A40] transition-colors group-hover:bg-[#FF6B26] group-hover:text-white">
               <Icon className="h-4 w-4" aria-hidden="true" />
             </span>
-            <span className="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#70777D] uppercase">
+            <span className="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#B8BEC4] uppercase">
               Sector {item.code}
             </span>
           </div>
-          <span className="h-1.5 w-1.5 rounded-full bg-[#AEB4B8] transition-colors group-hover:bg-[#E66A2C]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#6E767E] transition-colors group-hover:bg-[#FF6B26]" />
         </div>
 
-        <h3 className="mt-5 font-display text-xl font-semibold tracking-tight text-[#202326]">
+        <h3 className="mt-5 font-display text-xl font-semibold tracking-tight text-[#FFFFFF]">
           {item.title}
         </h3>
-        <p className="mt-2.5 text-sm leading-relaxed text-[#70777D]">
+        <p className="mt-2.5 text-sm leading-relaxed text-[#B8BEC4]">
           {item.summary}
         </p>
       </div>
 
-      <div className="mt-6 flex items-center justify-between border-t border-[#D8DCDE]/70 pt-3.5 font-mono text-[10px] tracking-[0.14em] text-[#70777D] uppercase">
+      <div className="mt-6 flex items-center justify-between border-t border-[#343A40] pt-3.5 font-mono text-[10px] tracking-[0.14em] text-[#9AA2AA] uppercase">
         <span>Murugan Agencies</span>
-        <span className="text-[#E66A2C]">Verified Supply Line</span>
+        <span className="text-[#FF6B26]">Verified Supply Line</span>
       </div>
     </article>
   );
@@ -121,14 +121,14 @@ export function IndustriesMarquee({
         ))}
       </div>
 
-      {/* Smooth warm-white edge fades */}
+      {/* Smooth dark charcoal edge fades */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 hidden w-24 bg-gradient-to-r from-[#F5F5F2] to-transparent sm:block"
+        className="pointer-events-none absolute inset-y-0 left-0 hidden w-24 bg-gradient-to-r from-[#151719] to-transparent sm:block"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 hidden w-24 bg-gradient-to-l from-[#F5F5F2] to-transparent sm:block"
+        className="pointer-events-none absolute inset-y-0 right-0 hidden w-24 bg-gradient-to-l from-[#151719] to-transparent sm:block"
       />
     </div>
   );

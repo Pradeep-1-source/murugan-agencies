@@ -5,16 +5,16 @@ import { ShinyButton } from "@/components/ui/shiny-button";
 
 export default function NotFoundPage() {
   return (
-    <div className="bg-[#F5F5F2] pt-36 pb-28 text-[#202326] sm:pt-44 sm:pb-36">
+    <div className="bg-[#111315] pt-36 pb-28 text-[#FFFFFF] sm:pt-44 sm:pb-36">
       <Container>
-        <div className="max-w-2xl space-y-6 rounded-lg border border-[#D8DCDE] bg-white p-8 shadow-sm sm:p-12">
-          <p className="font-mono text-xs font-semibold tracking-[0.2em] text-[#E66A2C] uppercase">
+        <div className="max-w-2xl space-y-6 rounded-lg border border-[#343A40] bg-[#1C2023] p-8 shadow-[0_18px_44px_-22px_rgba(0,0,0,0.75)] sm:p-12">
+          <p className="font-mono text-xs font-semibold tracking-[0.2em] text-[#FF6B26] uppercase">
             404 / Page Not Found
           </p>
-          <h1 className="font-display text-4xl font-bold tracking-tight text-[#202326] uppercase sm:text-6xl">
+          <h1 className="font-display text-4xl font-bold tracking-tight text-[#FFFFFF] uppercase sm:text-6xl">
             PAGE NOT FOUND.
           </h1>
-          <p className="text-base leading-relaxed text-[#70777D]">
+          <p className="text-base leading-relaxed text-[#B8BEC4]">
             The requested Murugan Agencies page or product URL could not be
             located. Explore our MS Wire Nails flagship range or full industrial
             hardware catalog below.
@@ -29,7 +29,7 @@ export default function NotFoundPage() {
             </ShinyButton>
             <Link
               href="/#contact"
-              className="inline-flex items-center px-3 py-2 font-mono text-xs font-semibold tracking-[0.14em] text-[#202326] uppercase transition-colors hover:text-[#E66A2C]"
+              className="inline-flex items-center px-3 py-2 font-mono text-xs font-semibold tracking-[0.14em] text-[#FFFFFF] uppercase transition-colors hover:text-[#FF6B26]"
             >
               Contact Us →
             </Link>

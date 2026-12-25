@@ -33,11 +33,11 @@ type ButtonProps = LinkButtonProps | ActionButtonProps;
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-accent text-graphite-950 font-semibold hover:bg-accent-hover shadow-[0_0_24px_rgba(232,93,36,0.2)]",
+    "bg-[#FF6B26] text-white font-semibold hover:bg-[#e85a17] shadow-[0_0_24px_rgba(255,107,38,0.24)]",
   outline:
-    "border border-steel-border-strong bg-graphite-900/60 text-silver-100 hover:border-silver-300/60 hover:bg-graphite-800",
+    "border border-[#343A40] bg-[#1C2023] text-white hover:border-[#FF6B26]/70 hover:bg-[#23282C]",
   ghost:
-    "text-silver-300 hover:text-silver-100 hover:bg-graphite-800/60",
+    "text-[#B8BEC4] hover:text-white hover:bg-[#1C2023]",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {

@@ -41,7 +41,7 @@ export function ProductDetailGallery({
 
   if (!current) {
     return (
-      <div className="flex aspect-[16/10] items-center justify-center rounded-md border border-[#D8DCDE] bg-[#E5E7E8] text-[#70777D]">
+      <div className="flex aspect-[16/10] items-center justify-center rounded-md border border-[#343A40] bg-[#1C2023] text-[#B8BEC4]">
         <div className="flex flex-col items-center gap-2 text-center">
           <ImageOff className="h-8 w-8" />
           <span className="font-mono text-xs uppercase">No Image Uploaded</span>
@@ -52,7 +52,7 @@ export function ProductDetailGallery({
 
   return (
     <div className="space-y-4">
-      <div className="relative aspect-[16/10] overflow-hidden rounded-md border border-[#D8DCDE] bg-[#17191B]">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-md border border-[#343A40] bg-[#151719]">
         <Image
           src={current.url}
           alt={current.alt || productName}
@@ -79,10 +79,10 @@ export function ProductDetailGallery({
                 aria-selected={active}
                 onClick={() => setActiveIndex(idx)}
                 className={cn(
-                  "group relative aspect-[4/3] overflow-hidden rounded-sm border bg-[#E5E7E8] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E66A2C]",
+                  "group relative aspect-[4/3] overflow-hidden rounded-sm border bg-[#1C2023] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6B26]",
                   active
-                    ? "border-[#E66A2C] ring-2 ring-[#E66A2C]/30"
-                    : "border-[#D8DCDE] opacity-75 hover:opacity-100"
+                    ? "border-[#FF6B26] ring-2 ring-[#FF6B26]/35"
+                    : "border-[#343A40] opacity-75 hover:opacity-100"
                 )}
               >
                 <Image

@@ -72,8 +72,8 @@ export function Navbar({ companyName = COMPANY_INFO.name }: NavbarProps) {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
         scrolled || mobileOpen
-          ? "border-b border-[#AEB4B8]/20 bg-[#17191B]/95 shadow-sm backdrop-blur-md"
-          : "border-b border-white/10 bg-[#17191B]/70 backdrop-blur-md"
+          ? "border-b border-[#343A40] bg-[#151719]/95 shadow-[0_8px_28px_-12px_rgba(0,0,0,0.8)] backdrop-blur-md"
+          : "border-b border-[#343A40]/70 bg-[#151719]/85 backdrop-blur-md"
       )}
     >
       <Container>
@@ -179,7 +179,7 @@ export function Navbar({ companyName = COMPANY_INFO.name }: NavbarProps) {
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center border border-steel-border bg-graphite-950/80 text-silver-100 transition-colors hover:border-steel-border-strong lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center border border-[#343A40] bg-[#1C2023] text-white transition-colors hover:border-[#FF6B26] lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -193,7 +193,7 @@ export function Navbar({ companyName = COMPANY_INFO.name }: NavbarProps) {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-steel-border bg-graphite-950/98 lg:hidden"
+            className="overflow-hidden border-t border-[#343A40] bg-[#151719]/98 lg:hidden"
           >
             <Container className="py-6">
               <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-steel-border">

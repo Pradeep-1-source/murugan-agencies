@@ -211,64 +211,64 @@ export function ContactSection({
     : "";
 
   const inputBase =
-    "mt-1.5 h-11 w-full rounded-md border bg-[#F5F5F2] px-3.5 text-sm text-[#202326] placeholder:text-[#70777D]/70 transition-all duration-200 focus:bg-white focus:outline-none focus:ring-2";
+    "mt-1.5 h-11 w-full rounded-md border bg-[#151719] px-3.5 text-sm text-[#FFFFFF] placeholder:text-[#7C858E] transition-all duration-200 focus:bg-[#111315] focus:outline-none focus:ring-2";
 
   return (
     <section
       id="contact"
-      className="relative border-b border-[#D8DCDE] bg-[#E5E7E8] py-24 text-[#202326] sm:py-28"
+      className="relative border-b border-[#343A40] bg-[#111315] py-24 text-[#FFFFFF] sm:py-28"
     >
       <Container>
-        <div className="mb-14 grid grid-cols-1 gap-6 border-b border-[#D8DCDE] pb-10 lg:grid-cols-12 lg:items-end">
+        <div className="mb-14 grid grid-cols-1 gap-6 border-b border-[#343A40] pb-10 lg:grid-cols-12 lg:items-end">
           <div className="space-y-3 lg:col-span-8">
-            <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#E66A2C] uppercase">
+            <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#FF6B26] uppercase">
               Bulk Quotations &amp; Enquiries
             </p>
             <EditorialTextReveal>
-              <h2 className="font-display text-3xl leading-[1.04] font-semibold tracking-[-0.02em] text-[#202326] uppercase sm:text-5xl">
+              <h2 className="font-display text-3xl leading-[1.04] font-semibold tracking-[-0.02em] text-[#FFFFFF] uppercase sm:text-5xl">
                 LET&apos;S DISCUSS YOUR REQUIREMENTS.
               </h2>
             </EditorialTextReveal>
           </div>
-          <p className="text-sm leading-relaxed text-[#70777D] lg:col-span-4">
+          <p className="text-sm leading-relaxed text-[#B8BEC4] lg:col-span-4">
             Submit your material, quantity, and delivery details, or contact
             our Madurai desk directly by phone or email.
           </p>
         </div>
 
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
-          {/* Left: Clean Light-Surface Verified Business Ledger */}
-          <div className="min-w-0 rounded-lg border border-[#D8DCDE] bg-white p-6 shadow-[0_14px_34px_-20px_rgba(32,35,38,0.16)] sm:p-8 lg:col-span-4">
-            <p className="font-mono text-[10px] font-semibold tracking-[0.18em] text-[#E66A2C] uppercase">
+          {/* Left: Dark Card Verified Business Ledger */}
+          <div className="min-w-0 rounded-lg border border-[#343A40] bg-[#1C2023] p-6 shadow-[0_18px_44px_-22px_rgba(0,0,0,0.8)] sm:p-8 lg:col-span-4">
+            <p className="font-mono text-[10px] font-semibold tracking-[0.18em] text-[#FF6B26] uppercase">
               Direct Madurai Desk
             </p>
-            <dl className="mt-4 divide-y divide-[#D8DCDE] border-t border-[#D8DCDE]">
+            <dl className="mt-4 divide-y divide-[#343A40] border-t border-[#343A40]">
               <div className="py-4">
-                <dt className="font-mono text-[10px] tracking-[0.16em] text-[#70777D] uppercase">
+                <dt className="font-mono text-[10px] tracking-[0.16em] text-[#9AA2AA] uppercase">
                   Business
                 </dt>
-                <dd className="mt-1 font-display text-lg font-semibold text-[#202326]">
+                <dd className="mt-1 font-display text-lg font-semibold text-[#FFFFFF]">
                   {displayCompany.name}
                 </dd>
               </div>
 
               <div className="py-4">
-                <dt className="font-mono text-[10px] tracking-[0.16em] text-[#70777D] uppercase">
+                <dt className="font-mono text-[10px] tracking-[0.16em] text-[#9AA2AA] uppercase">
                   GST Registration
                 </dt>
-                <dd className="mt-1 font-mono text-xs font-medium text-[#202326]">
+                <dd className="mt-1 font-mono text-xs font-medium text-[#FFFFFF]">
                   {displayCompany.gstNumber}
                 </dd>
               </div>
 
               <div className="py-4">
-                <dt className="font-mono text-[10px] tracking-[0.16em] text-[#70777D] uppercase">
+                <dt className="font-mono text-[10px] tracking-[0.16em] text-[#9AA2AA] uppercase">
                   Phone
                 </dt>
                 <dd className="mt-1">
                   <a
                     href={`tel:${displayCompany.phone.replace(/\s+/g, "")}`}
-                    className="font-mono text-sm font-medium text-[#202326] underline decoration-[#AEB4B8] underline-offset-4 transition-colors hover:text-[#E66A2C] hover:decoration-[#E66A2C]"
+                    className="font-mono text-sm font-medium text-[#FFFFFF] underline decoration-[#525A62] underline-offset-4 transition-colors hover:text-[#FF6B26] hover:decoration-[#FF6B26]"
                   >
                     {displayCompany.phone}
                   </a>
@@ -276,13 +276,13 @@ export function ContactSection({
               </div>
 
               <div className="py-4">
-                <dt className="font-mono text-[10px] tracking-[0.16em] text-[#70777D] uppercase">
+                <dt className="font-mono text-[10px] tracking-[0.16em] text-[#9AA2AA] uppercase">
                   Email
                 </dt>
                 <dd className="mt-1">
                   <a
                     href={`mailto:${displayCompany.email}`}
-                    className="text-sm font-medium text-[#202326] underline decoration-[#AEB4B8] underline-offset-4 transition-colors hover:text-[#E66A2C] hover:decoration-[#E66A2C]"
+                    className="text-sm font-medium text-[#FFFFFF] underline decoration-[#525A62] underline-offset-4 transition-colors hover:text-[#FF6B26] hover:decoration-[#FF6B26]"
                   >
                     {displayCompany.email}
                   </a>
@@ -290,28 +290,28 @@ export function ContactSection({
               </div>
 
               <div className="py-4">
-                <dt className="font-mono text-[10px] tracking-[0.16em] text-[#70777D] uppercase">
+                <dt className="font-mono text-[10px] tracking-[0.16em] text-[#9AA2AA] uppercase">
                   Address
                 </dt>
-                <dd className="mt-1 text-sm leading-relaxed text-[#70777D]">
+                <dd className="mt-1 text-sm leading-relaxed text-[#B8BEC4]">
                   {displayCompany.address}
                 </dd>
               </div>
 
               <div className="grid grid-cols-1 gap-4 pt-4 sm:grid-cols-2 lg:grid-cols-1">
                 <div>
-                  <dt className="font-mono text-[10px] tracking-[0.16em] text-[#70777D] uppercase">
+                  <dt className="font-mono text-[10px] tracking-[0.16em] text-[#9AA2AA] uppercase">
                     Instagram
                   </dt>
-                  <dd className="mt-1 font-mono text-xs font-medium text-[#202326]">
+                  <dd className="mt-1 font-mono text-xs font-medium text-[#FFFFFF]">
                     {displayCompany.instagramHandle}
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] tracking-[0.16em] text-[#70777D] uppercase">
+                  <dt className="font-mono text-[10px] tracking-[0.16em] text-[#9AA2AA] uppercase">
                     Business Hours
                   </dt>
-                  <dd className="mt-1 text-xs font-medium text-[#202326]">
+                  <dd className="mt-1 text-xs font-medium text-[#FFFFFF]">
                     {displayCompany.businessHours}
                   </dd>
                 </div>
@@ -319,14 +319,14 @@ export function ContactSection({
             </dl>
           </div>
 
-          {/* Right: Warm White Enquiry Form Container */}
-          <div className="min-w-0 rounded-lg border border-[#D8DCDE] bg-white p-6 shadow-[0_18px_44px_-24px_rgba(32,35,38,0.18)] sm:p-8 lg:col-span-8 lg:p-10">
+          {/* Right: Dark Enquiry Form Container */}
+          <div className="min-w-0 rounded-lg border border-[#343A40] bg-[#1C2023] p-6 shadow-[0_22px_54px_-24px_rgba(0,0,0,0.85)] sm:p-8 lg:col-span-8 lg:p-10">
             <form noValidate onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="enquiry-first-name"
-                    className="block font-mono text-[10px] font-semibold tracking-[0.16em] text-[#202326] uppercase"
+                    className="block font-mono text-[10px] font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase"
                   >
                     First Name *
                   </label>
@@ -344,12 +344,12 @@ export function ContactSection({
                     className={cn(
                       inputBase,
                       errors.firstName
-                        ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
-                        : "border-[#D8DCDE] focus:border-[#E66A2C] focus:ring-[#E66A2C]/15"
+                        ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+                        : "border-[#343A40] focus:border-[#FF6B26] focus:ring-[#FF6B26]/20"
                     )}
                   />
                   {errors.firstName && (
-                    <p className="mt-1.5 text-xs font-medium text-red-600">
+                    <p className="mt-1.5 text-xs font-medium text-red-400">
                       {errors.firstName}
                     </p>
                   )}
@@ -358,7 +358,7 @@ export function ContactSection({
                 <div>
                   <label
                     htmlFor="enquiry-last-name"
-                    className="block font-mono text-[10px] font-semibold tracking-[0.16em] text-[#202326] uppercase"
+                    className="block font-mono text-[10px] font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase"
                   >
                     Last Name *
                   </label>
@@ -376,12 +376,12 @@ export function ContactSection({
                     className={cn(
                       inputBase,
                       errors.lastName
-                        ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
-                        : "border-[#D8DCDE] focus:border-[#E66A2C] focus:ring-[#E66A2C]/15"
+                        ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+                        : "border-[#343A40] focus:border-[#FF6B26] focus:ring-[#FF6B26]/20"
                     )}
                   />
                   {errors.lastName && (
-                    <p className="mt-1.5 text-xs font-medium text-red-600">
+                    <p className="mt-1.5 text-xs font-medium text-red-400">
                       {errors.lastName}
                     </p>
                   )}
@@ -390,7 +390,7 @@ export function ContactSection({
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="enquiry-company"
-                    className="block font-mono text-[10px] font-semibold tracking-[0.16em] text-[#202326] uppercase"
+                    className="block font-mono text-[10px] font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase"
                   >
                     Company Name *
                   </label>
@@ -408,12 +408,12 @@ export function ContactSection({
                     className={cn(
                       inputBase,
                       errors.companyName
-                        ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
-                        : "border-[#D8DCDE] focus:border-[#E66A2C] focus:ring-[#E66A2C]/15"
+                        ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+                        : "border-[#343A40] focus:border-[#FF6B26] focus:ring-[#FF6B26]/20"
                     )}
                   />
                   {errors.companyName && (
-                    <p className="mt-1.5 text-xs font-medium text-red-600">
+                    <p className="mt-1.5 text-xs font-medium text-red-400">
                       {errors.companyName}
                     </p>
                   )}
@@ -422,7 +422,7 @@ export function ContactSection({
                 <div>
                   <label
                     htmlFor="enquiry-email"
-                    className="block font-mono text-[10px] font-semibold tracking-[0.16em] text-[#202326] uppercase"
+                    className="block font-mono text-[10px] font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase"
                   >
                     Email Address *
                   </label>
@@ -440,12 +440,12 @@ export function ContactSection({
                     className={cn(
                       inputBase,
                       errors.email
-                        ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
-                        : "border-[#D8DCDE] focus:border-[#E66A2C] focus:ring-[#E66A2C]/15"
+                        ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+                        : "border-[#343A40] focus:border-[#FF6B26] focus:ring-[#FF6B26]/20"
                     )}
                   />
                   {errors.email && (
-                    <p className="mt-1.5 text-xs font-medium text-red-600">
+                    <p className="mt-1.5 text-xs font-medium text-red-400">
                       {errors.email}
                     </p>
                   )}
@@ -454,7 +454,7 @@ export function ContactSection({
                 <div>
                   <label
                     htmlFor="enquiry-phone"
-                    className="block font-mono text-[10px] font-semibold tracking-[0.16em] text-[#202326] uppercase"
+                    className="block font-mono text-[10px] font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase"
                   >
                     Phone Number *
                   </label>
@@ -472,12 +472,12 @@ export function ContactSection({
                     className={cn(
                       inputBase,
                       errors.phone
-                        ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
-                        : "border-[#D8DCDE] focus:border-[#E66A2C] focus:ring-[#E66A2C]/15"
+                        ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+                        : "border-[#343A40] focus:border-[#FF6B26] focus:ring-[#FF6B26]/20"
                     )}
                   />
                   {errors.phone && (
-                    <p className="mt-1.5 text-xs font-medium text-red-600">
+                    <p className="mt-1.5 text-xs font-medium text-red-400">
                       {errors.phone}
                     </p>
                   )}
@@ -486,7 +486,7 @@ export function ContactSection({
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="enquiry-product"
-                    className="block font-mono text-[10px] font-semibold tracking-[0.16em] text-[#202326] uppercase"
+                    className="block font-mono text-[10px] font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase"
                   >
                     Product Selection *
                   </label>
@@ -498,10 +498,10 @@ export function ContactSection({
                       onProductSelectionChange(e.target.value);
                       setPreparedPayload(null);
                     }}
-                    className="mt-1.5 h-11 w-full rounded-md border border-[#D8DCDE] bg-[#F5F5F2] px-3.5 text-sm text-[#202326] transition-all focus:border-[#E66A2C] focus:bg-white focus:ring-2 focus:ring-[#E66A2C]/15 focus:outline-none"
+                    className="mt-1.5 h-11 w-full rounded-md border border-[#343A40] bg-[#151719] px-3.5 text-sm text-[#FFFFFF] transition-all focus:border-[#FF6B26] focus:bg-[#111315] focus:ring-2 focus:ring-[#FF6B26]/20 focus:outline-none"
                   >
                     {productOptions.map((option) => (
-                      <option key={option} value={option} className="bg-white text-[#202326]">
+                      <option key={option} value={option} className="bg-[#151719] text-[#FFFFFF]">
                         {option}
                       </option>
                     ))}
@@ -511,7 +511,7 @@ export function ContactSection({
                 <div>
                   <label
                     htmlFor="enquiry-quantity"
-                    className="block font-mono text-[10px] font-semibold tracking-[0.16em] text-[#202326] uppercase"
+                    className="block font-mono text-[10px] font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase"
                   >
                     Required Quantity *
                   </label>
@@ -529,12 +529,12 @@ export function ContactSection({
                     className={cn(
                       inputBase,
                       errors.requiredQuantity
-                        ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
-                        : "border-[#D8DCDE] focus:border-[#E66A2C] focus:ring-[#E66A2C]/15"
+                        ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+                        : "border-[#343A40] focus:border-[#FF6B26] focus:ring-[#FF6B26]/20"
                     )}
                   />
                   {errors.requiredQuantity && (
-                    <p className="mt-1.5 text-xs font-medium text-red-600">
+                    <p className="mt-1.5 text-xs font-medium text-red-400">
                       {errors.requiredQuantity}
                     </p>
                   )}
@@ -543,7 +543,7 @@ export function ContactSection({
                 <div>
                   <label
                     htmlFor="enquiry-location"
-                    className="block font-mono text-[10px] font-semibold tracking-[0.16em] text-[#202326] uppercase"
+                    className="block font-mono text-[10px] font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase"
                   >
                     Delivery Location *
                   </label>
@@ -561,12 +561,12 @@ export function ContactSection({
                     className={cn(
                       inputBase,
                       errors.deliveryLocation
-                        ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
-                        : "border-[#D8DCDE] focus:border-[#E66A2C] focus:ring-[#E66A2C]/15"
+                        ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+                        : "border-[#343A40] focus:border-[#FF6B26] focus:ring-[#FF6B26]/20"
                     )}
                   />
                   {errors.deliveryLocation && (
-                    <p className="mt-1.5 text-xs font-medium text-red-600">
+                    <p className="mt-1.5 text-xs font-medium text-red-400">
                       {errors.deliveryLocation}
                     </p>
                   )}
@@ -576,7 +576,7 @@ export function ContactSection({
               <div>
                 <label
                   htmlFor="enquiry-details"
-                  className="block font-mono text-[10px] font-semibold tracking-[0.16em] text-[#202326] uppercase"
+                  className="block font-mono text-[10px] font-semibold tracking-[0.16em] text-[#FFFFFF] uppercase"
                 >
                   Inquiry Details *
                 </label>
@@ -592,20 +592,20 @@ export function ContactSection({
                   placeholder="Share product details, quantities, and delivery schedule..."
                   aria-invalid={Boolean(errors.inquiryDetails)}
                   className={cn(
-                    "mt-1.5 w-full rounded-md border bg-[#F5F5F2] px-3.5 py-3 text-sm text-[#202326] placeholder:text-[#70777D]/70 transition-all focus:bg-white focus:outline-none focus:ring-2",
+                    "mt-1.5 w-full rounded-md border bg-[#151719] px-3.5 py-3 text-sm text-[#FFFFFF] placeholder:text-[#7C858E] transition-all focus:bg-[#111315] focus:outline-none focus:ring-2",
                     errors.inquiryDetails
-                      ? "border-red-500 focus:border-red-500 focus:ring-red-500/15"
-                      : "border-[#D8DCDE] focus:border-[#E66A2C] focus:ring-[#E66A2C]/15"
+                      ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
+                      : "border-[#343A40] focus:border-[#FF6B26] focus:ring-[#FF6B26]/20"
                   )}
                 />
                 {errors.inquiryDetails && (
-                  <p className="mt-1.5 text-xs font-medium text-red-600">
+                  <p className="mt-1.5 text-xs font-medium text-red-400">
                     {errors.inquiryDetails}
                   </p>
                 )}
               </div>
 
-              <div className="flex flex-col gap-4 border-t border-[#D8DCDE] pt-6 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-4 border-t border-[#343A40] pt-6 sm:flex-row sm:items-center sm:justify-between">
                 <ShinyButton
                   type="submit"
                   size="lg"
@@ -615,7 +615,7 @@ export function ContactSection({
                   <span>{submitting ? "SUBMITTING..." : "REQUEST A QUOTE"}</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </ShinyButton>
-                <span className="font-mono text-[11px] text-[#70777D]">
+                <span className="font-mono text-[11px] text-[#9AA2AA]">
                   Required fields marked *
                 </span>
               </div>
@@ -623,7 +623,7 @@ export function ContactSection({
               {submitError && (
                 <p
                   role="alert"
-                  className="rounded-md border border-red-300 bg-red-50 px-4 py-3 text-xs font-medium text-red-700"
+                  className="rounded-md border border-red-500/50 bg-red-950/40 px-4 py-3 text-xs font-medium text-red-200"
                 >
                   {submitError}
                 </p>
@@ -637,19 +637,19 @@ export function ContactSection({
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.25 }}
                     role="status"
-                    className="space-y-3 rounded-md border border-[#E66A2C]/35 border-l-4 border-l-[#E66A2C] bg-[#F5F5F2] p-5 text-xs leading-relaxed text-[#202326]"
+                    className="space-y-3 rounded-md border border-[#FF6B26]/40 border-l-4 border-l-[#FF6B26] bg-[#151719] p-5 text-xs leading-relaxed text-[#B8BEC4]"
                   >
                     <div className="flex items-start gap-2.5">
                       {savedEnquiryId ? (
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#E66A2C]" />
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#FF6B26]" />
                       ) : (
-                        <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#E66A2C]" />
+                        <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#FF6B26]" />
                       )}
                       <p>
                         {savedEnquiryId ? (
                           <>
                             Your enquiry for{" "}
-                            <strong className="text-[#17191B]">
+                            <strong className="text-[#FFFFFF]">
                               {preparedPayload.productSelection}
                             </strong>{" "}
                             has been recorded. Our team in Madurai will contact
@@ -658,7 +658,7 @@ export function ContactSection({
                         ) : (
                           <>
                             Your enquiry for{" "}
-                            <strong className="text-[#17191B]">
+                            <strong className="text-[#FFFFFF]">
                               {preparedPayload.productSelection}
                             </strong>{" "}
                             passed validation. Database connection awaits
@@ -671,16 +671,16 @@ export function ContactSection({
                     <div className="flex flex-wrap gap-3 pl-6">
                       <a
                         href={`mailto:${displayCompany.email}?subject=${mailtoSubject}&body=${mailtoBody}`}
-                        className="inline-flex items-center gap-1.5 rounded-sm bg-[#E66A2C] px-4 py-2 font-mono text-[11px] font-semibold tracking-wider text-white uppercase transition-colors hover:bg-[#cf591d]"
+                        className="inline-flex items-center gap-1.5 rounded-sm bg-[#FF6B26] px-4 py-2 font-mono text-[11px] font-semibold tracking-wider text-white uppercase transition-colors hover:bg-[#e85a17]"
                       >
                         <Mail className="h-3.5 w-3.5" />
                         <span>Send via Email</span>
                       </a>
                       <a
                         href={`tel:${displayCompany.phone.replace(/\s+/g, "")}`}
-                        className="inline-flex items-center gap-1.5 rounded-sm border border-[#D8DCDE] bg-white px-4 py-2 font-mono text-[11px] font-semibold tracking-wider text-[#202326] uppercase transition-colors hover:border-[#E66A2C] hover:text-[#E66A2C]"
+                        className="inline-flex items-center gap-1.5 rounded-sm border border-[#343A40] bg-[#1C2023] px-4 py-2 font-mono text-[11px] font-semibold tracking-wider text-[#FFFFFF] uppercase transition-colors hover:border-[#FF6B26] hover:text-[#FF6B26]"
                       >
-                        <Phone className="h-3.5 w-3.5 text-[#E66A2C]" />
+                        <Phone className="h-3.5 w-3.5 text-[#FF6B26]" />
                         <span>Call {displayCompany.phone}</span>
                       </a>
                     </div>

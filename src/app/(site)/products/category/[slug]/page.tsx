@@ -104,7 +104,7 @@ async function CategoryContent({ params }: CategoryPageProps) {
   );
 
   return (
-    <div className="bg-[#F5F5F2] pt-28 pb-24 text-[#202326] sm:pt-36 sm:pb-32">
+    <div className="bg-[#111315] pt-28 pb-24 text-[#FFFFFF] sm:pt-36 sm:pb-32">
       <Container>
         <Breadcrumbs
           id={`category-breadcrumb-${category.slug}`}
@@ -116,27 +116,27 @@ async function CategoryContent({ params }: CategoryPageProps) {
           ]}
         />
 
-        <div className="mb-10 grid grid-cols-1 gap-6 border-b border-[#D8DCDE] pb-10 lg:grid-cols-12 lg:items-end">
+        <div className="mb-10 grid grid-cols-1 gap-6 border-b border-[#343A40] pb-10 lg:grid-cols-12 lg:items-end">
           <div className="space-y-3 lg:col-span-8">
-            <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#E66A2C] uppercase">
+            <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#FF6B26] uppercase">
               Product Category
             </p>
-            <h1 className="font-display text-4xl leading-[0.98] font-bold tracking-tight text-[#202326] uppercase sm:text-6xl">
+            <h1 className="font-display text-4xl leading-[0.98] font-bold tracking-tight text-[#FFFFFF] uppercase sm:text-6xl">
               {category.name}
             </h1>
           </div>
-          <p className="text-sm leading-relaxed text-[#70777D] lg:col-span-4">
+          <p className="text-sm leading-relaxed text-[#B8BEC4] lg:col-span-4">
             {category.description}
           </p>
         </div>
 
         <nav
           aria-label="Browse categories"
-          className="mb-14 flex flex-wrap items-center gap-2 border-b border-[#D8DCDE] pb-6"
+          className="mb-14 flex flex-wrap items-center gap-2 border-b border-[#343A40] pb-6"
         >
           <Link
             href="/products"
-            className="rounded-sm border border-[#D8DCDE] bg-white px-3.5 py-1.5 font-mono text-[11px] tracking-wider text-[#202326] uppercase transition-colors hover:border-[#E66A2C] hover:text-[#E66A2C]"
+            className="rounded-sm border border-[#343A40] bg-[#1C2023] px-3.5 py-1.5 font-mono text-[11px] tracking-wider text-[#FFFFFF] uppercase transition-colors hover:border-[#FF6B26] hover:text-[#FF6B26]"
           >
             All Products
           </Link>
@@ -148,8 +148,8 @@ async function CategoryContent({ params }: CategoryPageProps) {
                 href={`/products/category/${cat.slug}`}
                 className={
                   active
-                    ? "rounded-sm border border-[#E66A2C] bg-[#E66A2C] px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-white uppercase"
-                    : "rounded-sm border border-[#D8DCDE] bg-white px-3.5 py-1.5 font-mono text-[11px] tracking-wider text-[#202326] uppercase transition-colors hover:border-[#E66A2C] hover:text-[#E66A2C]"
+                    ? "rounded-sm border border-[#FF6B26] bg-[#FF6B26] px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-white uppercase"
+                    : "rounded-sm border border-[#343A40] bg-[#1C2023] px-3.5 py-1.5 font-mono text-[11px] tracking-wider text-[#FFFFFF] uppercase transition-colors hover:border-[#FF6B26] hover:text-[#FF6B26]"
                 }
               >
                 {cat.name}
@@ -159,12 +159,12 @@ async function CategoryContent({ params }: CategoryPageProps) {
         </nav>
 
         {matchingProducts.length === 0 ? (
-          <div className="rounded-md border border-[#D8DCDE] bg-white p-12">
-            <p className="text-base text-[#70777D]">
+          <div className="rounded-md border border-[#343A40] bg-[#1C2023] p-12">
+            <p className="text-base text-[#B8BEC4]">
               No published products currently assigned to {category.name}.
             </p>
             <div className="mt-6">
-              <ShinyButton href="/products" size="md" tone="charcoal">
+              <ShinyButton href="/products" size="md" tone="orange">
                 <span>View All Products</span>
                 <ArrowUpRight className="h-4 w-4" />
               </ShinyButton>
@@ -177,12 +177,12 @@ async function CategoryContent({ params }: CategoryPageProps) {
               return (
                 <article
                   key={product.id}
-                  className="group flex flex-col justify-between overflow-hidden rounded-md border border-[#D8DCDE] bg-white p-6"
+                  className="group flex flex-col justify-between overflow-hidden rounded-md border border-[#343A40] bg-[#1C2023] p-6 shadow-[0_18px_42px_-22px_rgba(0,0,0,0.8)] transition-all hover:border-[#FF6B26]/65"
                 >
                   <div className="space-y-4">
                     <Link
                       href={href}
-                      className="relative block aspect-[16/10] overflow-hidden rounded-sm border border-[#D8DCDE] bg-[#E5E7E8]"
+                      className="relative block aspect-[16/10] overflow-hidden rounded-sm border border-[#343A40] bg-[#151719]"
                     >
                       <Image
                         src={product.image_url}
@@ -194,33 +194,33 @@ async function CategoryContent({ params }: CategoryPageProps) {
                       />
                     </Link>
 
-                    <h2 className="font-display text-2xl font-semibold text-[#202326]">
+                    <h2 className="font-display text-2xl font-semibold text-[#FFFFFF]">
                       <Link
                         href={href}
-                        className="transition-colors hover:text-[#E66A2C]"
+                        className="transition-colors hover:text-[#FF6B26]"
                       >
                         {product.name}
                       </Link>
                     </h2>
 
-                    <p className="text-sm leading-relaxed text-[#70777D]">
+                    <p className="text-sm leading-relaxed text-[#B8BEC4]">
                       {product.description}
                     </p>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-[#D8DCDE] pt-4">
+                  <div className="mt-6 flex items-center justify-between border-t border-[#343A40] pt-4">
                     <Link
                       href={href}
-                      className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tracking-[0.12em] text-[#202326] uppercase transition-colors hover:text-[#E66A2C]"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tracking-[0.12em] text-[#FFFFFF] uppercase transition-colors hover:text-[#FF6B26]"
                     >
                       <span>Product Details</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-[#E66A2C]" />
+                      <ArrowUpRight className="h-3.5 w-3.5 text-[#FF6B26]" />
                     </Link>
                     <Link
-                      href="/#contact"
-                      className="font-mono text-xs font-semibold tracking-[0.12em] text-[#70777D] uppercase transition-colors hover:text-[#E66A2C]"
+                      href={`/?product=${encodeURIComponent(product.name)}#contact`}
+                      className="rounded-sm bg-[#FF6B26] px-3 py-1.5 font-mono text-[11px] font-semibold tracking-[0.1em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#e85a17]"
                     >
-                      Request Quote →
+                      Enquire Now
                     </Link>
                   </div>
                 </article>
@@ -235,7 +235,7 @@ async function CategoryContent({ params }: CategoryPageProps) {
 
 export default function CategoryPage(props: CategoryPageProps) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F5F5F2]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#111315]" />}>
       <CategoryContent params={props.params} />
     </Suspense>
   );

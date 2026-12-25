@@ -49,7 +49,7 @@ export default async function InsightsPage() {
   const origin = getSiteOrigin(seo);
 
   return (
-    <div className="bg-[#F5F5F2] pt-28 pb-24 text-[#202326] sm:pt-36 sm:pb-32">
+    <div className="bg-[#111315] pt-28 pb-24 text-[#FFFFFF] sm:pt-36 sm:pb-32">
       <Container>
         <Breadcrumbs
           id="insights-breadcrumb-jsonld"
@@ -60,11 +60,11 @@ export default async function InsightsPage() {
           ]}
         />
 
-        <div className="mb-14 border-b border-[#D8DCDE] pb-10">
-          <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#E66A2C] uppercase">
+        <div className="mb-14 border-b border-[#343A40] pb-10">
+          <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#FF6B26] uppercase">
             Blog &amp; Material Guides
           </p>
-          <h1 className="mt-3 font-display text-4xl leading-[0.98] font-bold tracking-tight text-[#202326] uppercase sm:text-6xl">
+          <h1 className="mt-3 font-display text-4xl leading-[0.98] font-bold tracking-tight text-[#FFFFFF] uppercase sm:text-6xl">
             LATEST INSIGHTS.
           </h1>
         </div>
@@ -73,12 +73,12 @@ export default async function InsightsPage() {
           {MIGRATED_BLOG_POSTS.map((post, idx) => (
             <article
               key={post.slug}
-              className="group flex flex-col justify-between overflow-hidden rounded-md border border-[#D8DCDE] bg-white p-6"
+              className="group flex flex-col justify-between overflow-hidden rounded-md border border-[#343A40] bg-[#1C2023] p-6 shadow-[0_18px_42px_-22px_rgba(0,0,0,0.8)] transition-all hover:border-[#FF6B26]/65"
             >
               <div className="space-y-4">
                 <Link
                   href={`/insights/${post.slug}`}
-                  className="relative block aspect-[16/9] overflow-hidden rounded-sm border border-[#D8DCDE] bg-[#E5E7E8]"
+                  className="relative block aspect-[16/9] overflow-hidden rounded-sm border border-[#343A40] bg-[#151719]"
                 >
                   <Image
                     src={post.coverImage}
@@ -89,29 +89,29 @@ export default async function InsightsPage() {
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </Link>
-                <p className="font-mono text-[11px] text-[#70777D]">
+                <p className="font-mono text-[11px] text-[#9AA2AA]">
                   {post.author} • {post.publishedLabel} • {post.readTime}
                 </p>
-                <h2 className="font-display text-2xl font-semibold text-[#202326]">
+                <h2 className="font-display text-2xl font-semibold text-[#FFFFFF]">
                   <Link
                     href={`/insights/${post.slug}`}
-                    className="transition-colors hover:text-[#E66A2C]"
+                    className="transition-colors hover:text-[#FF6B26]"
                   >
                     {post.title}
                   </Link>
                 </h2>
-                <p className="text-sm leading-relaxed text-[#70777D]">
+                <p className="text-sm leading-relaxed text-[#B8BEC4]">
                   {post.excerpt}
                 </p>
               </div>
 
-              <div className="mt-6 border-t border-[#D8DCDE] pt-4">
+              <div className="mt-6 border-t border-[#343A40] pt-4">
                 <Link
                   href={`/insights/${post.slug}`}
-                  className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tracking-[0.12em] text-[#202326] uppercase transition-colors hover:text-[#E66A2C]"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tracking-[0.12em] text-[#FFFFFF] uppercase transition-colors hover:text-[#FF6B26]"
                 >
                   <span>Read Full Article</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#E66A2C]" />
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#FF6B26]" />
                 </Link>
               </div>
             </article>

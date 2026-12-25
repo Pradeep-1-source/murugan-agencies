@@ -28,7 +28,7 @@ export function Footer({
   };
 
   return (
-    <footer className="overflow-hidden bg-[#17191B] pt-20 pb-10 text-[#F5F5F2]">
+    <footer className="overflow-hidden border-t border-[#343A40] bg-[#151719] pt-20 pb-10 text-[#FFFFFF]">
       <Container>
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           <div className="space-y-4 md:col-span-4">
@@ -61,7 +61,7 @@ export function Footer({
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-[#AEB4B8] transition-colors hover:text-[#E66A2C]"
+                    className="text-[#B8BEC4] transition-colors hover:text-[#FF6B26]"
                   >
                     {item.label}
                   </Link>
@@ -127,14 +127,14 @@ export function Footer({
           </div>
         </div>
 
-        <div className="mt-16 border-t border-steel-border pt-10">
+        <div className="mt-16 border-t border-[#343A40] pt-10">
           <EditorialTextReveal>
-            <p className="font-display text-3xl font-bold tracking-[-0.03em] text-silver-100/12 uppercase select-none sm:text-6xl lg:text-[6.25rem] lg:leading-none">
+            <p className="font-display text-3xl font-bold tracking-[-0.03em] text-white/10 uppercase select-none sm:text-6xl lg:text-[6.25rem] lg:leading-none">
               {displayCompany.name}
             </p>
           </EditorialTextReveal>
 
-          <div className="mt-6 flex flex-col items-start justify-between gap-3 text-xs text-silver-500 sm:flex-row sm:items-center">
+          <div className="mt-6 flex flex-col items-start justify-between gap-3 text-xs text-[#9AA2AA] sm:flex-row sm:items-center">
             <p>&copy; 2026 {displayCompany.name}. All rights reserved.</p>
             <p className="font-mono tracking-wider">
               Instagram: {displayCompany.instagramHandle}

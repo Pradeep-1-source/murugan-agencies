@@ -25,48 +25,48 @@
 }
 
 :root {
-  /* Public Industrial Editorial Palette (Warm White + Selective Charcoal) */
-  --bg-primary: #f5f5f2;
-  --bg-secondary: #e5e7e8;
-  --bg-surface: #ffffff;
-  --bg-charcoal: #17191b;
-  --bg-charcoal-deep: #24272a;
-  --text-primary: #202326;
-  --text-secondary: #70777d;
-  --accent-orange: #e66a2c;
-  --accent-orange-hover: #d1581c;
-  --accent-silver: #aeb4b8;
-  --border-light: #d8dcde;
-  --border-subtle: rgba(241, 239, 233, 0.12);
-  --border-strong: rgba(241, 239, 233, 0.24);
+  /* Industrial Dark Theme Palette */
+  --bg-primary: #111315;
+  --bg-secondary: #151719;
+  --bg-surface: #1c2023;
+  --bg-charcoal: #111315;
+  --bg-charcoal-deep: #1c2023;
+  --text-primary: #ffffff;
+  --text-secondary: #b8bec4;
+  --accent-orange: #ff6b26;
+  --accent-orange-hover: #e85a17;
+  --accent-silver: #b8bec4;
+  --border-light: #343a40;
+  --border-subtle: #343a40;
+  --border-strong: rgba(255, 255, 255, 0.18);
 }
 
 @theme inline {
-  /* Light Editorial Surfaces */
-  --color-warm-white: #f5f5f2;
-  --color-steel-grey: #e5e7e8;
-  --color-light-surface: #ffffff;
-  --color-border-light: #d8dcde;
-  --color-ink: #202326;
-  --color-ink-muted: #70777d;
-  --color-metallic: #aeb4b8;
+  /* Core Industrial Dark Surfaces */
+  --color-warm-white: #111315;
+  --color-steel-grey: #151719;
+  --color-light-surface: #1c2023;
+  --color-border-light: #343a40;
+  --color-ink: #ffffff;
+  --color-ink-muted: #b8bec4;
+  --color-metallic: #b8bec4;
 
-  /* Selective Charcoal & Admin Dark Surfaces */
-  --color-graphite-950: #17191b;
-  --color-graphite-900: #24272a;
-  --color-graphite-800: #2e3236;
+  /* Charcoal & Card Dark Surfaces */
+  --color-graphite-950: #111315;
+  --color-graphite-900: #151719;
+  --color-graphite-800: #1c2023;
 
-  --color-silver-100: #f5f5f2;
-  --color-silver-200: #e5e7e8;
-  --color-silver-300: #aeb4b8;
-  --color-silver-400: #8a9299;
-  --color-silver-500: #70777d;
+  --color-silver-100: #ffffff;
+  --color-silver-200: #e2e6ea;
+  --color-silver-300: #b8bec4;
+  --color-silver-400: #9aa2aa;
+  --color-silver-500: #7c858e;
 
-  --color-accent: #e66a2c;
-  --color-accent-hover: #cf591d;
+  --color-accent: #ff6b26;
+  --color-accent-hover: #e85a17;
 
-  --color-steel-border: rgba(241, 239, 233, 0.11);
-  --color-steel-border-strong: rgba(241, 239, 233, 0.22);
+  --color-steel-border: #343a40;
+  --color-steel-border-strong: rgba(255, 255, 255, 0.22);
 
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -101,19 +101,19 @@ body {
 }
 
 ::selection {
-  background-color: rgba(230, 106, 44, 0.22);
-  color: #202326;
+  background-color: rgba(255, 107, 38, 0.28);
+  color: #ffffff;
 }
 
 /* =============================================================================
-   SHINY BUTTON (Murugan Agencies — Dark Charcoal + Industrial Orange & Silver)
+   SHINY BUTTON (Murugan Agencies — Industrial Dark + Orange #FF6B26 & Silver)
    ============================================================================= */
 .shiny-cta {
-  --shiny-cta-bg: #17191b;
-  --shiny-cta-bg-subtle: #24272a;
+  --shiny-cta-bg: #1c2023;
+  --shiny-cta-bg-subtle: #151719;
   --shiny-cta-fg: #ffffff;
-  --shiny-cta-highlight: #e66a2c;
-  --shiny-cta-highlight-subtle: #aeb4b8;
+  --shiny-cta-highlight: #ff6b26;
+  --shiny-cta-highlight-subtle: #b8bec4;
   --animation: gradient-angle linear infinite;
   --duration: 4s;
   --transition: 600ms cubic-bezier(0.25, 1, 0.5, 1);
@@ -135,39 +135,39 @@ body {
     linear-gradient(var(--shiny-cta-bg), var(--shiny-cta-bg)) padding-box,
     conic-gradient(
       from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
-      #34393e 0%,
+      #343a40 0%,
       var(--shiny-cta-highlight) 14%,
       #ffffff 22%,
       var(--shiny-cta-highlight-subtle) 32%,
-      #34393e 46%
+      #343a40 46%
     )
     border-box;
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
-    0 10px 24px -14px rgba(23, 25, 27, 0.45);
+    0 12px 28px -14px rgba(0, 0, 0, 0.65);
   transition: var(--transition);
   transition-property: --gradient-angle-offset, transform, box-shadow;
   animation: var(--animation) var(--duration);
 }
 
 .shiny-cta--accent {
-  --shiny-cta-bg: #e66a2c;
-  --shiny-cta-bg-subtle: #cf591d;
+  --shiny-cta-bg: #ff6b26;
+  --shiny-cta-bg-subtle: #e85a17;
   --shiny-cta-highlight: #ffffff;
-  --shiny-cta-highlight-subtle: #aeb4b8;
+  --shiny-cta-highlight-subtle: #b8bec4;
   background:
     linear-gradient(var(--shiny-cta-bg), var(--shiny-cta-bg)) padding-box,
     conic-gradient(
       from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
-      #b94c16 0%,
+      #c94b10 0%,
       #ffffff 16%,
-      #aeb4b8 28%,
-      #cf591d 45%
+      #b8bec4 28%,
+      #e85a17 45%
     )
     border-box;
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
-    0 12px 28px -12px rgba(230, 106, 44, 0.52);
+    0 12px 28px -12px rgba(255, 107, 38, 0.48);
 }
 
 .shiny-cta::after {
@@ -200,7 +200,7 @@ body {
   --gradient-angle-offset: 90deg;
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
-    0 14px 30px -12px rgba(230, 106, 44, 0.45);
+    0 14px 30px -12px rgba(255, 107, 38, 0.45);
 }
 
 .shiny-cta:is(:hover, :focus-visible)::after {

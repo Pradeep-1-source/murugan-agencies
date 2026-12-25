@@ -76,7 +76,7 @@ export default async function ProductsPage() {
   );
 
   return (
-    <div className="bg-[#F5F5F2] pt-28 pb-24 text-[#202326] sm:pt-36 sm:pb-32">
+    <div className="bg-[#111315] pt-28 pb-24 text-[#FFFFFF] sm:pt-36 sm:pb-32">
       <JsonLdScript id="products-catalog-jsonld" data={catalogLd} />
       <Container>
         <Breadcrumbs
@@ -89,16 +89,16 @@ export default async function ProductsPage() {
         />
 
         {/* Page Header */}
-        <div className="mb-10 grid grid-cols-1 gap-6 border-b border-[#D8DCDE] pb-10 lg:grid-cols-12 lg:items-end">
+        <div className="mb-10 grid grid-cols-1 gap-6 border-b border-[#343A40] pb-10 lg:grid-cols-12 lg:items-end">
           <div className="space-y-3 lg:col-span-8">
-            <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#E66A2C] uppercase">
+            <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#FF6B26] uppercase">
               Product Catalog • {products.length} Published
             </p>
-            <h1 className="font-display text-4xl leading-[0.98] font-bold tracking-tight text-[#202326] uppercase sm:text-6xl">
+            <h1 className="font-display text-4xl leading-[0.98] font-bold tracking-tight text-[#FFFFFF] uppercase sm:text-6xl">
               INDUSTRIAL STEEL &amp; HARDWARE.
             </h1>
           </div>
-          <p className="text-sm leading-relaxed text-[#70777D] lg:col-span-4">
+          <p className="text-sm leading-relaxed text-[#B8BEC4] lg:col-span-4">
             {company.tagline}
           </p>
         </div>
@@ -106,14 +106,14 @@ export default async function ProductsPage() {
         {/* Dynamic Category Filter Navigation */}
         <nav
           aria-label="Product categories"
-          className="mb-14 flex flex-wrap items-center gap-2 border-b border-[#D8DCDE] pb-6"
+          className="mb-14 flex flex-wrap items-center gap-2 border-b border-[#343A40] pb-6"
         >
-          <span className="mr-2 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#70777D] uppercase">
+          <span className="mr-2 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#B8BEC4] uppercase">
             Categories:
           </span>
           <Link
             href="/products"
-            className="rounded-sm border border-[#E66A2C] bg-[#E66A2C] px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-white uppercase"
+            className="rounded-sm border border-[#FF6B26] bg-[#FF6B26] px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-white uppercase"
           >
             All Products ({products.length})
           </Link>
@@ -121,7 +121,7 @@ export default async function ProductsPage() {
             <Link
               key={category.id}
               href={`/products/category/${category.slug}`}
-              className="rounded-sm border border-[#D8DCDE] bg-white px-3.5 py-1.5 font-mono text-[11px] tracking-wider text-[#202326] uppercase transition-colors hover:border-[#E66A2C] hover:text-[#E66A2C]"
+              className="rounded-sm border border-[#343A40] bg-[#1C2023] px-3.5 py-1.5 font-mono text-[11px] tracking-wider text-[#FFFFFF] uppercase transition-colors hover:border-[#FF6B26] hover:text-[#FF6B26]"
             >
               {category.name}
             </Link>
@@ -130,8 +130,8 @@ export default async function ProductsPage() {
 
         {/* All Published Products Equal Grid */}
         {products.length === 0 ? (
-          <div className="mb-16 rounded-lg border border-[#D8DCDE] bg-white p-12 text-center">
-            <p className="text-base text-[#70777D]">
+          <div className="mb-16 rounded-lg border border-[#343A40] bg-[#1C2023] p-12 text-center">
+            <p className="text-base text-[#B8BEC4]">
               No products are currently published in the catalog. Check back
               soon or contact our Madurai desk directly.
             </p>
@@ -150,14 +150,14 @@ export default async function ProductsPage() {
               return (
                 <article
                   key={product.id}
-                  className="group flex flex-col justify-between overflow-hidden rounded-md border border-[#D8DCDE] bg-white p-6 transition-shadow hover:border-[#AEB4B8] hover:shadow-[0_14px_34px_-18px_rgba(32,35,38,0.18)]"
+                  className="group flex flex-col justify-between overflow-hidden rounded-md border border-[#343A40] bg-[#1C2023] p-6 shadow-[0_18px_42px_-22px_rgba(0,0,0,0.8)] transition-all hover:border-[#FF6B26]/65"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between font-mono text-[11px]">
-                      <span className="font-semibold text-[#E66A2C] uppercase">
+                      <span className="font-semibold text-[#FF6B26] uppercase">
                         {`${String(index + 1).padStart(2, "0")} / ${product.category}`}
                       </span>
-                      <span className="text-[#70777D] uppercase">
+                      <span className="text-[#B8BEC4] uppercase">
                         {product.price !== null
                           ? `₹${product.price}`
                           : "Quote on Enquiry"}
@@ -166,7 +166,7 @@ export default async function ProductsPage() {
 
                     <Link
                       href={productHref}
-                      className="relative block aspect-[4/3] overflow-hidden rounded-sm border border-[#D8DCDE] bg-[#E5E7E8]"
+                      className="relative block aspect-[4/3] overflow-hidden rounded-sm border border-[#343A40] bg-[#151719]"
                     >
                       {coverSrc ? (
                         <Image
@@ -178,37 +178,37 @@ export default async function ProductsPage() {
                           className="object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center text-[#70777D]">
+                        <div className="flex h-full w-full items-center justify-center text-[#B8BEC4]">
                           <ImageOff className="h-7 w-7" />
                         </div>
                       )}
                     </Link>
 
-                    <h2 className="font-display text-2xl font-semibold text-[#202326]">
+                    <h2 className="font-display text-2xl font-semibold text-[#FFFFFF]">
                       <Link
                         href={productHref}
-                        className="transition-colors hover:text-[#E66A2C]"
+                        className="transition-colors hover:text-[#FF6B26]"
                       >
                         {product.name}
                       </Link>
                     </h2>
 
-                    <p className="line-clamp-3 text-sm leading-relaxed text-[#70777D]">
+                    <p className="line-clamp-3 text-sm leading-relaxed text-[#B8BEC4]">
                       {product.description}
                     </p>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-[#D8DCDE] pt-4">
+                  <div className="mt-6 flex items-center justify-between border-t border-[#343A40] pt-4">
                     <Link
                       href={productHref}
-                      className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tracking-[0.12em] text-[#202326] uppercase transition-colors hover:text-[#E66A2C]"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tracking-[0.12em] text-[#FFFFFF] uppercase transition-colors hover:text-[#FF6B26]"
                     >
                       <span>View Details</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-[#E66A2C]" />
+                      <ArrowUpRight className="h-3.5 w-3.5 text-[#FF6B26]" />
                     </Link>
                     <Link
                       href={`/?product=${encodeURIComponent(product.name)}#contact`}
-                      className="rounded-sm border border-[#D8DCDE] bg-[#F5F5F2] px-3 py-1.5 font-mono text-[11px] font-semibold tracking-[0.1em] text-[#202326] uppercase transition-colors hover:border-[#E66A2C] hover:text-[#E66A2C]"
+                      className="rounded-sm bg-[#FF6B26] px-3 py-1.5 font-mono text-[11px] font-semibold tracking-[0.1em] text-[#FFFFFF] uppercase transition-colors hover:bg-[#e85a17]"
                     >
                       Enquire Now
                     </Link>
@@ -220,10 +220,10 @@ export default async function ProductsPage() {
         )}
 
         {/* Official Nail Packaging Showcase */}
-        <div className="rounded-lg border border-[#D8DCDE] bg-[#E5E7E8] p-6 sm:p-10">
+        <div className="rounded-lg border border-[#343A40] bg-[#151719] p-6 sm:p-10">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <div className="mx-auto w-full max-w-xs overflow-hidden rounded-md border border-[#24272A] bg-[#17191B] p-2.5 lg:mx-0">
+              <div className="mx-auto w-full max-w-xs overflow-hidden rounded-md border border-[#343A40] bg-[#1C2023] p-2.5 lg:mx-0">
                 <Image
                   src={STEEL_NAIL_PACKAGING.imageSrc}
                   alt={STEEL_NAIL_PACKAGING.imageAlt}
@@ -235,13 +235,13 @@ export default async function ProductsPage() {
               </div>
             </div>
             <div className="space-y-5 lg:col-span-7">
-              <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#E66A2C] uppercase">
+              <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#FF6B26] uppercase">
                 {STEEL_NAIL_PACKAGING.eyebrow}
               </p>
-              <h2 className="font-display text-3xl font-bold text-[#202326] uppercase sm:text-4xl">
+              <h2 className="font-display text-3xl font-bold text-[#FFFFFF] uppercase sm:text-4xl">
                 {STEEL_NAIL_PACKAGING.title}
               </h2>
-              <p className="text-base leading-relaxed text-[#202326]">
+              <p className="text-base leading-relaxed text-[#B8BEC4]">
                 {STEEL_NAIL_PACKAGING.description}
               </p>
               <div className="pt-1">

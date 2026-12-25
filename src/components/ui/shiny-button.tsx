@@ -52,7 +52,7 @@ export function ShinyButton({
   ...props
 }: ShinyButtonProps) {
   const classes = cn(
-    "shiny-cta inline-flex items-center justify-center gap-2.5 font-mono font-semibold tracking-[0.14em] uppercase whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E66A2C] disabled:pointer-events-none disabled:opacity-55",
+    "shiny-cta inline-flex items-center justify-center gap-2.5 font-mono font-semibold tracking-[0.14em] uppercase whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6B26] disabled:pointer-events-none disabled:opacity-55",
     tone === "orange" && "shiny-cta--accent",
     sizeClasses[size],
     className

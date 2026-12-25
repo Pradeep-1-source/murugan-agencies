@@ -40,7 +40,7 @@ export function HomeClient({ products, company }: HomeClientProps) {
   }, []);
 
   return (
-    <div className="relative bg-[#F5F5F2] text-[#202326]">
+    <div className="relative bg-[#111315] text-[#FFFFFF]">
       <HomeAboutStory />
       <AboutSection />
       <ProductsSection

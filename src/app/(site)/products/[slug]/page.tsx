@@ -130,7 +130,7 @@ async function ProductDetailContent({ params }: ProductDetailPageProps) {
   );
 
   return (
-    <div className="bg-[#F5F5F2] pt-28 pb-24 text-[#202326] sm:pt-36 sm:pb-32">
+    <div className="bg-[#111315] pt-28 pb-24 text-[#FFFFFF] sm:pt-36 sm:pb-32">
       <JsonLdScript
         id={`product-jsonld-${product.slug}`}
         data={productLd}
@@ -160,7 +160,7 @@ async function ProductDetailContent({ params }: ProductDetailPageProps) {
 
         <Link
           href="/products"
-          className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] text-[#70777D] uppercase transition-colors hover:text-[#E66A2C]"
+          className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] text-[#B8BEC4] uppercase transition-colors hover:text-[#FF6B26]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to Catalog</span>
@@ -178,13 +178,13 @@ async function ProductDetailContent({ params }: ProductDetailPageProps) {
           </div>
 
           {/* Product Details */}
-          <div className="space-y-6 rounded-lg border border-[#D8DCDE] bg-white p-6 shadow-sm sm:p-8 lg:col-span-5">
+          <div className="space-y-6 rounded-lg border border-[#343A40] bg-[#1C2023] p-6 shadow-[0_18px_44px_-22px_rgba(0,0,0,0.8)] sm:p-8 lg:col-span-5">
             <div className="space-y-2">
-              <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#E66A2C] uppercase">
+              <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#FF6B26] uppercase">
                 {matchedCategory ? (
                   <Link
                     href={`/products/category/${matchedCategory.slug}`}
-                    className="underline decoration-[#E66A2C]/40 underline-offset-4 hover:text-[#202326]"
+                    className="underline decoration-[#FF6B26]/40 underline-offset-4 hover:text-[#FFFFFF]"
                   >
                     {product.category}
                   </Link>
@@ -192,41 +192,41 @@ async function ProductDetailContent({ params }: ProductDetailPageProps) {
                   product.category
                 )}
               </p>
-              <h1 className="font-display text-4xl font-bold tracking-tight text-[#202326] uppercase sm:text-5xl">
+              <h1 className="font-display text-4xl font-bold tracking-tight text-[#FFFFFF] uppercase sm:text-5xl">
                 {product.name}
               </h1>
             </div>
 
-            <p className="text-base leading-relaxed text-[#70777D]">
+            <p className="text-base leading-relaxed text-[#B8BEC4]">
               {product.description}
             </p>
 
-            <dl className="divide-y divide-[#D8DCDE] border-y border-[#D8DCDE] text-sm">
+            <dl className="divide-y divide-[#343A40] border-y border-[#343A40] text-sm">
               <div className="flex items-center justify-between gap-4 py-3.5">
-                <dt className="font-mono text-[11px] tracking-[0.14em] text-[#70777D] uppercase">
+                <dt className="font-mono text-[11px] tracking-[0.14em] text-[#9AA2AA] uppercase">
                   Sizes &amp; Variants
                 </dt>
-                <dd className="text-right font-medium text-[#202326]">
+                <dd className="text-right font-medium text-[#FFFFFF]">
                   {product.sizes.length > 0
                     ? product.sizes.join(", ")
                     : "Available on quote inquiry"}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-4 py-3.5">
-                <dt className="font-mono text-[11px] tracking-[0.14em] text-[#70777D] uppercase">
+                <dt className="font-mono text-[11px] tracking-[0.14em] text-[#9AA2AA] uppercase">
                   Pricing
                 </dt>
-                <dd className="text-right font-medium text-[#202326]">
+                <dd className="text-right font-medium text-[#FFFFFF]">
                   {product.price !== null
                     ? `₹${product.price}`
                     : "Tailored bulk quotation"}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-4 py-3.5">
-                <dt className="font-mono text-[11px] tracking-[0.14em] text-[#70777D] uppercase">
+                <dt className="font-mono text-[11px] tracking-[0.14em] text-[#9AA2AA] uppercase">
                   Supplier
                 </dt>
-                <dd className="text-right font-medium text-[#202326]">
+                <dd className="text-right font-medium text-[#FFFFFF]">
                   {company.name}
                 </dd>
               </div>
@@ -235,10 +235,10 @@ async function ProductDetailContent({ params }: ProductDetailPageProps) {
                   key={spec.label}
                   className="flex items-center justify-between gap-4 py-3.5"
                 >
-                  <dt className="font-mono text-[11px] tracking-[0.14em] text-[#70777D] uppercase">
+                  <dt className="font-mono text-[11px] tracking-[0.14em] text-[#9AA2AA] uppercase">
                     {spec.label}
                   </dt>
-                  <dd className="text-right font-medium text-[#202326]">
+                  <dd className="text-right font-medium text-[#FFFFFF]">
                     {spec.value}
                   </dd>
                 </div>
@@ -246,11 +246,11 @@ async function ProductDetailContent({ params }: ProductDetailPageProps) {
             </dl>
 
             {applicationSpecs.length > 0 && (
-              <div className="rounded-md border border-[#D8DCDE] bg-[#F5F5F2] p-4">
-                <p className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#70777D] uppercase">
+              <div className="rounded-md border border-[#343A40] bg-[#151719] p-4">
+                <p className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#FF6B26] uppercase">
                   Applications
                 </p>
-                <div className="mt-2 space-y-1.5 text-sm font-medium text-[#202326]">
+                <div className="mt-2 space-y-1.5 text-sm font-medium text-[#FFFFFF]">
                   {applicationSpecs.map((spec) => (
                     <p key={spec.label}>
                       {applicationSpecs.length > 1
@@ -278,23 +278,23 @@ async function ProductDetailContent({ params }: ProductDetailPageProps) {
         {/* Internal Links to Related Products & Categories */}
         <section
           aria-labelledby="related-products-heading"
-          className="mt-20 border-t border-[#D8DCDE] pt-14"
+          className="mt-20 border-t border-[#343A40] pt-14"
         >
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#70777D] uppercase">
+              <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#9AA2AA] uppercase">
                 Catalog Cross-Reference
               </p>
               <h2
                 id="related-products-heading"
-                className="mt-2 font-display text-2xl font-semibold text-[#202326] uppercase sm:text-3xl"
+                className="mt-2 font-display text-2xl font-semibold text-[#FFFFFF] uppercase sm:text-3xl"
               >
                 Related Products &amp; Categories
               </h2>
             </div>
             <Link
               href="/products"
-              className="font-mono text-xs font-semibold tracking-[0.14em] text-[#E66A2C] uppercase transition-colors hover:text-[#202326]"
+              className="font-mono text-xs font-semibold tracking-[0.14em] text-[#FF6B26] uppercase transition-colors hover:text-[#FFFFFF]"
             >
               View All Products →
             </Link>
@@ -304,11 +304,11 @@ async function ProductDetailContent({ params }: ProductDetailPageProps) {
             {relatedProducts.map((item) => (
               <article
                 key={item.id}
-                className="group overflow-hidden rounded-md border border-[#D8DCDE] bg-white p-5 transition-shadow hover:border-[#AEB4B8]"
+                className="group overflow-hidden rounded-md border border-[#343A40] bg-[#1C2023] p-5 transition-all hover:border-[#FF6B26]/65"
               >
                 <Link
                   href={`/products/${item.seo_slug || item.slug}`}
-                  className="relative block aspect-[16/10] overflow-hidden rounded-sm border border-[#D8DCDE] bg-[#E5E7E8]"
+                  className="relative block aspect-[16/10] overflow-hidden rounded-sm border border-[#343A40] bg-[#151719]"
                 >
                   {item.image_url ? (
                     <Image
@@ -319,21 +319,21 @@ async function ProductDetailContent({ params }: ProductDetailPageProps) {
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center font-mono text-[11px] tracking-[0.12em] text-[#70777D] uppercase">
+                    <div className="flex h-full w-full items-center justify-center font-mono text-[11px] tracking-[0.12em] text-[#B8BEC4] uppercase">
                       Image Pending
                     </div>
                   )}
                 </Link>
-                <p className="mt-4 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#E66A2C] uppercase">
+                <p className="mt-4 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#FF6B26] uppercase">
                   {item.category}
                 </p>
-                <h3 className="mt-1 font-display text-xl font-semibold text-[#202326]">
+                <h3 className="mt-1 font-display text-xl font-semibold text-[#FFFFFF]">
                   <Link
                     href={`/products/${item.seo_slug || item.slug}`}
-                    className="inline-flex items-center gap-1.5 transition-colors hover:text-[#E66A2C]"
+                    className="inline-flex items-center gap-1.5 transition-colors hover:text-[#FF6B26]"
                   >
                     <span>{item.name}</span>
-                    <ArrowUpRight className="h-4 w-4 text-[#E66A2C]" />
+                    <ArrowUpRight className="h-4 w-4 text-[#FF6B26]" />
                   </Link>
                 </h3>
               </article>
@@ -347,7 +347,7 @@ async function ProductDetailContent({ params }: ProductDetailPageProps) {
 
 export default function ProductDetailPage(props: ProductDetailPageProps) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F5F5F2]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#111315]" />}>
       <ProductDetailContent params={props.params} />
     </Suspense>
   );

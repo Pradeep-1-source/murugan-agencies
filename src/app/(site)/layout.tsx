@@ -18,9 +18,9 @@ export default async function SiteLayout({
   ]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F5F5F2] text-[#202326]">
+    <div className="flex min-h-screen flex-col bg-[#111315] text-[#FFFFFF]">
       <SmoothScrollProvider>
-        <Suspense fallback={<header className="h-16 bg-[#17191B] sm:h-20" />}>
+        <Suspense fallback={<header className="h-16 bg-[#151719] sm:h-20" />}>
           <Navbar companyName={company.name} />
         </Suspense>
         <main className="flex-1">{children}</main>

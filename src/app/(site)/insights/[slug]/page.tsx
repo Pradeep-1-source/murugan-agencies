@@ -83,10 +83,10 @@ async function InsightArticleContent({
   const articleLd = buildBlogPostingJsonLd(post, company, seo, origin);
 
   return (
-    <article className="bg-[#F5F5F2] pt-28 pb-24 text-[#202326] sm:pt-36 sm:pb-32">
+    <article className="bg-[#111315] pt-28 pb-24 text-[#FFFFFF] sm:pt-36 sm:pb-32">
       <JsonLdScript id={`insight-jsonld-${post.slug}`} data={articleLd} />
       <Container>
-        <div className="mx-auto max-w-3xl rounded-lg border border-[#D8DCDE] bg-white p-6 shadow-sm sm:p-10">
+        <div className="mx-auto max-w-3xl rounded-lg border border-[#343A40] bg-[#1C2023] p-6 shadow-[0_18px_44px_-22px_rgba(0,0,0,0.8)] sm:p-10">
           <Breadcrumbs
             id={`insight-breadcrumb-${post.slug}`}
             origin={origin}
@@ -99,25 +99,25 @@ async function InsightArticleContent({
 
           <Link
             href="/insights"
-            className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] text-[#70777D] uppercase transition-colors hover:text-[#E66A2C]"
+            className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] text-[#B8BEC4] uppercase transition-colors hover:text-[#FF6B26]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Insights</span>
           </Link>
 
-          <header className="mt-8 space-y-4 border-b border-[#D8DCDE] pb-8">
-            <p className="font-mono text-xs font-semibold text-[#E66A2C] uppercase">
+          <header className="mt-8 space-y-4 border-b border-[#343A40] pb-8">
+            <p className="font-mono text-xs font-semibold text-[#FF6B26] uppercase">
               {post.author} • {post.publishedLabel} • {post.readTime}
             </p>
-            <h1 className="font-display text-3xl leading-[1.08] font-bold tracking-tight text-[#202326] sm:text-5xl">
+            <h1 className="font-display text-3xl leading-[1.08] font-bold tracking-tight text-[#FFFFFF] sm:text-5xl">
               {post.title}
             </h1>
-            <p className="text-base leading-relaxed text-[#70777D]">
+            <p className="text-base leading-relaxed text-[#B8BEC4]">
               {post.excerpt}
             </p>
           </header>
 
-          <div className="relative my-8 aspect-[16/9] overflow-hidden rounded-sm border border-[#D8DCDE] bg-[#E5E7E8]">
+          <div className="relative my-8 aspect-[16/9] overflow-hidden rounded-sm border border-[#343A40] bg-[#151719]">
             <Image
               src={post.coverImage}
               alt={post.coverAlt}
@@ -131,25 +131,25 @@ async function InsightArticleContent({
           <div className="space-y-10">
             {post.sections.map((section) => (
               <section key={section.heading} className="space-y-4">
-                <h2 className="font-display text-2xl font-semibold text-[#202326]">
+                <h2 className="font-display text-2xl font-semibold text-[#FFFFFF]">
                   {section.heading}
                 </h2>
                 {section.paragraphs.map((p) => (
                   <p
                     key={p.slice(0, 32)}
-                    className="text-base leading-relaxed text-[#70777D]"
+                    className="text-base leading-relaxed text-[#B8BEC4]"
                   >
                     {p}
                   </p>
                 ))}
                 {section.bullets && (
-                  <ul className="space-y-3 border-l-2 border-[#E66A2C]/45 pl-5">
+                  <ul className="space-y-3 border-l-2 border-[#FF6B26]/55 pl-5">
                     {section.bullets.map((b) => (
                       <li
                         key={b.label}
-                        className="text-sm leading-relaxed text-[#70777D]"
+                        className="text-sm leading-relaxed text-[#B8BEC4]"
                       >
-                        <strong className="font-semibold text-[#202326]">
+                        <strong className="font-semibold text-[#FFFFFF]">
                           {b.label}:{" "}
                         </strong>
                         {b.detail}
@@ -161,14 +161,14 @@ async function InsightArticleContent({
             ))}
           </div>
 
-          <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#D8DCDE] pt-8 sm:flex-row sm:items-center">
+          <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#343A40] pt-8 sm:flex-row sm:items-center">
             <div className="space-y-1">
-              <p className="text-sm text-[#70777D]">
+              <p className="text-sm text-[#B8BEC4]">
                 Need bulk specifications or pricing from {company.name}?
               </p>
               <Link
                 href="/products"
-                className="inline-block font-mono text-xs font-semibold tracking-[0.12em] text-[#E66A2C] uppercase transition-colors hover:text-[#202326]"
+                className="inline-block font-mono text-xs font-semibold tracking-[0.12em] text-[#FF6B26] uppercase transition-colors hover:text-[#FFFFFF]"
               >
                 Explore Products Catalog →
               </Link>
@@ -186,7 +186,7 @@ async function InsightArticleContent({
 
 export default function InsightArticlePage(props: InsightArticleProps) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F5F5F2]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#111315]" />}>
       <InsightArticleContent params={props.params} />
     </Suspense>
   );
